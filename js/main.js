@@ -59,7 +59,9 @@
         ? Math.max(anchoPantalla, altoPantalla)
         : window.innerHeight;
     const escala = Math.min(ancho / 1024, alto / 768);
+    const anchoLogico = Math.max(1024, Math.round(ancho / escala));
     document.documentElement.style.setProperty("--game-scale", String(escala));
+    document.documentElement.style.setProperty("--stage-ancho", `${anchoLogico}px`);
     document.documentElement.style.setProperty("--vv-ancho", `${ancho}px`);
     document.documentElement.style.setProperty("--vv-alto", `${alto}px`);
     document.documentElement.classList.toggle("es-tactil", esTactil);
@@ -949,6 +951,12 @@
         setTimeout(ajustarEscala, 400);
         setTimeout(ajustarEscala, 900);
       });
+      const orientacion = window.matchMedia("(orientation: landscape)");
+      if (orientacion.addEventListener) {
+        orientacion.addEventListener("change", ajustarEscala);
+      }
+      window.addEventListener("pageshow", ajustarEscala);
+      setInterval(ajustarEscala, 500);
       document.addEventListener("gesturestart", function (evento) { evento.preventDefault(); }, { passive: false });
       if (window.visualViewport && window.visualViewport.addEventListener) {
         window.visualViewport.addEventListener("resize", ajustarEscala);
