@@ -358,3 +358,69 @@ svg {
   0%, 100% { opacity: 0.45; transform: scale(0.97); }
   50% { opacity: 1; transform: scale(1.03); }
 }
+
+/* Móvil: la partida se presenta en horizontal y se eliminan gestos del navegador. */
+.es-tactil button,
+.es-tactil [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.es-tactil img {
+  -webkit-touch-callout: none;
+}
+
+.rotate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: calc(24px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));
+  background:
+    radial-gradient(circle at 50% 42%, rgba(32, 27, 48, 0.96), rgba(4, 4, 8, 0.99) 72%);
+  color: var(--parchment);
+  text-align: center;
+}
+
+.es-tactil.es-vertical .rotate-overlay {
+  display: flex;
+}
+
+.rotate-card {
+  width: min(520px, 100%);
+  padding: 30px 26px;
+  border: 1px solid rgba(215, 173, 85, 0.45);
+  background: linear-gradient(180deg, rgba(18, 17, 28, 0.96), rgba(7, 7, 12, 0.98));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75), inset 0 0 30px rgba(215, 173, 85, 0.06);
+}
+
+.rotate-icon {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--gold-bright);
+  font-size: 64px;
+  line-height: 1;
+  transform: rotate(-90deg);
+  text-shadow: 0 0 24px rgba(215, 173, 85, 0.35);
+}
+
+.rotate-card h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 0.12em;
+}
+
+.rotate-card p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(213, 199, 173, 0.78);
+}
+
+@media (pointer: coarse) and (orientation: portrait) {
+  .rotate-overlay { display: flex; }
+}

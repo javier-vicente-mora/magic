@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#08070d">
   <meta name="description" content="ICYFALL: Crónicas de ICY. Un RPG de fantasía arcana por turnos hecho con HTML, CSS y JavaScript vanilla.">
   <title>ICYFALL · Crónicas de ICY</title>
@@ -10,11 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/menu.css?v=20261215-1">
-  <link rel="stylesheet" href="css/batalla.css?v=20261210-5">
-  <link rel="stylesheet" href="css/exploracion.css?v=20261214-1">
-  <link rel="stylesheet" href="css/mazmorra.css?v=20261214-1">
+  <link rel="stylesheet" href="css/style.css?v=20261215-2">
+  <link rel="stylesheet" href="css/menu.css?v=20261215-3">
+  <link rel="stylesheet" href="css/batalla.css?v=20261215-2">
+  <link rel="stylesheet" href="css/exploracion.css?v=20261215-2">
+  <link rel="stylesheet" href="css/mazmorra.css?v=20261215-2">
 </head>
 <body>
   <div class="page-vignette" aria-hidden="true"></div>
@@ -357,11 +357,14 @@
               </div>
             </div>
 
-            <div class="map-dpad" aria-label="Controles de movimiento">
-              <button type="button" data-dir="up" aria-label="Mover arriba">▲</button>
-              <button type="button" data-dir="left" aria-label="Mover izquierda">◀</button>
-              <button type="button" data-dir="down" aria-label="Mover abajo">▼</button>
-              <button type="button" data-dir="right" aria-label="Mover derecha">▶</button>
+            <div class="map-touch-controls" aria-label="Controles táctiles">
+              <div class="map-dpad" aria-label="Controles de movimiento">
+                <button type="button" data-dir="up" aria-label="Mover arriba">▲</button>
+                <button type="button" data-dir="left" aria-label="Mover izquierda">◀</button>
+                <button type="button" data-dir="down" aria-label="Mover abajo">▼</button>
+                <button type="button" data-dir="right" aria-label="Mover derecha">▶</button>
+              </div>
+              <button type="button" class="map-touch-interact" id="btn-map-interact">INTERACTUAR</button>
             </div>
           </div>
         </main>
@@ -579,6 +582,14 @@
     </div>
   </div>
 
+  <div class="rotate-overlay" id="rotate-overlay" aria-hidden="true">
+    <div class="rotate-card">
+      <span class="rotate-icon" aria-hidden="true">▭</span>
+      <h2>GIRA EL DISPOSITIVO</h2>
+      <p>ICYFALL se juega en horizontal para que puedas ver el mapa y el combate con claridad.</p>
+    </div>
+  </div>
+
   <script src="js/habilidades.js"></script>
 <script src="js/personajes.js?v=20261210-6"></script>
   <script src="js/animaciones.js?v=20261210-4"></script>
@@ -589,9 +600,9 @@
 <script src="js/combate.js?v=20261214-1"></script>
 <script src="js/exploracion.js?v=20261214-1"></script>
   <script src="js/mazmorra.js?v=20261214-7"></script>
-<script src="js/mapa.js?v=20261214-5"></script>
+  <script src="js/mapa.js?v=20261215-1"></script>
   <script src="js/interfaz.js?v=20261210-5"></script>
-<script src="js/main.js?v=20261214-3"></script>
+  <script src="js/main.js?v=20261215-1"></script>
 </body>
 </html>
 

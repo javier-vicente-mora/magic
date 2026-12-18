@@ -40,8 +40,16 @@
   /* ------------------------------------------------------------------ */
 
   function ajustarEscala() {
-    const escala = Math.min(window.innerWidth / 1024, window.innerHeight / 768);
+    const vista = window.visualViewport;
+    const ancho = vista && vista.width ? vista.width : window.innerWidth;
+    const alto = vista && vista.height ? vista.height : window.innerHeight;
+    const escala = Math.min(ancho / 1024, alto / 768);
     document.documentElement.style.setProperty("--game-scale", String(escala));
+    document.documentElement.classList.toggle(
+      "es-tactil",
+      window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0
+    );
+    document.documentElement.classList.toggle("es-vertical", alto > ancho);
   }
 
   /* ------------------------------------------------------------------ */
@@ -921,6 +929,10 @@
     try {
       ajustarEscala();
       window.addEventListener("resize", ajustarEscala);
+      window.addEventListener("orientationchange", function () { setTimeout(ajustarEscala, 120); });
+      if (window.visualViewport && window.visualViewport.addEventListener) {
+        window.visualViewport.addEventListener("resize", ajustarEscala);
+      }
       moverAyudaAlEscenario();
       const desbloquearAudio = function () { try { Audio.desbloquear(); } catch (e) {} };
       window.addEventListener("pointerdown", desbloquearAudio, { once: true });

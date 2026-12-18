@@ -1447,3 +1447,74 @@
   .prologue-body { font-size: 16px; gap: 12px; }
   .prologue-start { min-width: 200px; font-size: 17px; }
 }
+
+.es-tactil .help-card {
+  width: min(820px, calc(100% - 28px));
+  max-height: calc(100% - 28px);
+  overflow-y: auto;
+}
+
+.es-tactil .help-columns {
+  grid-template-columns: 1fr;
+}
+
+.es-tactil .modal-close {
+  width: 88px;
+  height: 88px;
+}
+
+.es-tactil .footer-button {
+  min-height: 88px;
+  font-size: 11px;
+}
+
+.es-tactil .team-card {
+  min-height: 150px;
+}
+
+.es-tactil .team-card-panel {
+  max-height: calc(100% - 28px);
+  overflow-y: auto;
+}
+
+.es-tactil .prologue-scroll {
+  max-height: 720px;
+  padding: 96px 104px 76px;
+}
+
+.es-tactil .prologue-body {
+  font-size: 19px;
+}
+
+.es-tactil .prologue-start {
+  min-width: 320px;
+  min-height: 96px;
+  font-size: 26px;
+}
+
+@media (pointer: coarse) {
+  .help-card {
+    width: min(820px, calc(100% - 28px));
+    max-height: calc(100% - 28px);
+    overflow-y: auto;
+  }
+
+  .help-columns { grid-template-columns: 1fr; }
+  .modal-close { width: 60px; height: 60px; }
+  .footer-button { min-height: 60px; font-size: 9px; }
+  .team-card { min-height: 150px; }
+  .team-card-panel { max-height: calc(100% - 28px); overflow-y: auto; }
+
+  .prologue-scroll {
+    max-height: 720px;
+    padding: 96px 104px 76px;
+  }
+
+  .prologue-body { font-size: 19px; }
+
+  .prologue-start {
+    min-width: 280px;
+    min-height: 72px;
+    font-size: 22px;
+  }
+}

@@ -5614,11 +5614,12 @@
       }
       if (
         evento.target.closest(
-          ".map-node, .map-encounter-marker, .map-chest-marker, .map-prompt, .map-dpad, .map-minimap"
+          ".map-node, .map-encounter-marker, .map-chest-marker, .map-prompt, .map-touch-controls, .map-minimap"
         )
       ) {
         return;
       }
+      evento.preventDefault();
       const caja = refs.viewport.getBoundingClientRect();
       const escalaX = refs.viewport.clientWidth / (caja.width || 1);
       const escalaY = refs.viewport.clientHeight / (caja.height || 1);
@@ -5732,6 +5733,16 @@
       }
       interactuarCercano();
     });
+
+    if (refs.interact) {
+      refs.interact.addEventListener("click", function (evento) {
+        evento.preventDefault();
+        if (llegadaTorbellino.activa) {
+          return;
+        }
+        interactuarCercano();
+      });
+    }
 
     refs.dpad.querySelectorAll("button[data-dir]").forEach(function (boton) {
       const dir = boton.dataset.dir;
@@ -5999,6 +6010,7 @@
     refs.promptTitle = $("map-prompt-title");
     refs.promptSub = $("map-prompt-sub");
     refs.promptEnter = $("btn-map-enter");
+    refs.interact = $("btn-map-interact");
     refs.transition = $("map-transition");
     refs.transitionTitle = $("map-transition-title");
     refs.transitionText = $("map-transition-text");
