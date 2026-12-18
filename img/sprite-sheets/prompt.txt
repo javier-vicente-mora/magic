@@ -1,0 +1,76 @@
+"Por favor, procesa el spritesheet que he creado para Erhnam Djinn en img/sprite-sheets/erhnam_djinn_sprite.png,  para recortar y programar las animaciones del personaje:
+
+Especificaciones del Spritesheet:
+
+Dimensiones totales: 1024 × 768 píxeles (ó 4:3, cuadrícula uniforme de 4 filas × 6 columnas).
+
+Tamaño por celda estimado (Bounding Box): ~140-160px de ancho × ~180-190px de alto por cada fotograma, en una cuadrícula de 4 filas por 6 columnas.
+
+Fondo: Transparente (canal Alfa).
+
+Contenido por filas (6 fotogramas por ciclo de animación de izquierda a derecha):
+
+Fila 0 (Y=0): Caminar hacia abajo / Frontal (Walk Down) -> Fotogramas 0 a 5.
+
+Fila 1 (Y=1): Caminar hacia arriba / Espalda (Walk Up) -> Fotogramas 0 a 5.
+
+Fila 2 (Y=2): Caminar hacia la derecha / Lateral derecho (Walk Right) -> Fotogramas 0 a 5.
+
+Fila 3 (Y=3): Caminar hacia la izquierda / Lateral izquierdo (Walk Left) -> Fotogramas 0 a 5.
+
+Tareas requeridas (elige según necesites):
+
+Si eres un agente de desarrollo: Genera el script en [indica tu lenguaje/motor, ej. JavaScript / Pygame / Godot / Unity] para recortar y reproducir las animaciones en bucle a 8-12 FPS.
+
+Si procesas imágenes: Genera las coordenadas exactas (o un archivo JSON/Atlas) de cada frame, recortando los márgenes y eliminando las etiquetas de texto de la izquierda."
+
+2. Archivo de Coordenadas JSON (Atlas estándar)
+Si necesitas un archivo de configuración para recortar cada celda, este es el formato estándar:
+
+JSON
+{
+  "meta": {
+    "image": "46374e52a557.png",
+    "size": {"w": 1024, "h": 768},
+    "grid": {"columns": 6, "rows": 4},
+    "frameSize": {"w": 145, "h": 185},
+    "offsetX": 130, 
+    "comment": "Las etiquetas de texto de la izquierda ocupan aprox. los primeros 130px de ancho. Los 6 frames se distribuyen en el espacio restante."
+  },
+  "animations": {
+    "walk_down": [
+      {"frame": 0, "x": 130,  "y": 0,   "w": 145, "h": 185},
+      {"frame": 1, "x": 275,  "y": 0,   "w": 145, "h": 185},
+      {"frame": 2, "x": 420,  "y": 0,   "w": 145, "h": 185},
+      {"frame": 3, "x": 565,  "y": 0,   "w": 145, "h": 185},
+      {"frame": 4, "x": 710,  "y": 0,   "w": 145, "h": 185},
+      {"frame": 5, "x": 855,  "y": 0,   "w": 145, "h": 185}
+    ],
+    "walk_up": [
+      {"frame": 0, "x": 130,  "y": 190, "w": 145, "h": 185},
+      {"frame": 1, "x": 275,  "y": 190, "w": 145, "h": 185},
+      {"frame": 2, "x": 420,  "y": 190, "w": 145, "h": 185},
+      {"frame": 3, "x": 565,  "y": 190, "w": 145, "h": 185},
+      {"frame": 4, "x": 710,  "y": 190, "w": 145, "h": 185},
+      {"frame": 5, "x": 855,  "y": 190, "w": 145, "h": 185}
+    ],
+    "walk_right": [
+      {"frame": 0, "x": 130,  "y": 380, "w": 145, "h": 185},
+      {"frame": 1, "x": 275,  "y": 380, "w": 145, "h": 185},
+      {"frame": 2, "x": 420,  "y": 380, "w": 145, "h": 185},
+      {"frame": 3, "x": 565,  "y": 380, "w": 145, "h": 185},
+      {"frame": 4, "x": 710,  "y": 380, "w": 145, "h": 185},
+      {"frame": 5, "x": 855,  "y": 380, "w": 145, "h": 185}
+    ],
+    "walk_left": [
+      {"frame": 0, "x": 130,  "y": 570, "w": 145, "h": 185},
+      {"frame": 1, "x": 275,  "y": 570, "w": 145, "h": 185},
+      {"frame": 2, "x": 420,  "y": 570, "w": 145, "h": 185},
+      {"frame": 3, "x": 565,  "y": 570, "w": 145, "h": 185},
+      {"frame": 4, "x": 710,  "y": 570, "w": 145, "h": 185},
+      {"frame": 5, "x": 855,  "y": 570, "w": 145, "h": 185}
+    ]
+  }
+}
+
+para recorrer la mazmorra se utilizará el Sprite pero para el combate seguiremos con img/personajes

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08070d">
+  <meta name="description" content="ICYFALL: Crónicas de ICY. Un RPG de fantasía arcana por turnos hecho con HTML, CSS y JavaScript vanilla.">
+  <title>ICYFALL · Crónicas de ICY</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308070d'/%3E%3Cpath d='M16 4l12 12-12 12L4 16z' fill='none' stroke='%23d7ad55' stroke-width='2'/%3E%3Cpath d='M16 10v12M11 16h10' stroke='%23f6dc91' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css?v=20261215-1">
+  <link rel="stylesheet" href="css/batalla.css?v=20261210-5">
+  <link rel="stylesheet" href="css/exploracion.css?v=20261214-1">
+  <link rel="stylesheet" href="css/mazmorra.css?v=20261214-1">
+</head>
+<body>
+  <div class="page-vignette" aria-hidden="true"></div>
+  <div class="game-viewport">
+    <div class="stage" id="stage">
+
+      <!-- ============================ ICONOS SVG ============================ -->
+      <svg class="svg-library" aria-hidden="true" focusable="false">
+        <symbol id="icon-sword" viewBox="0 0 24 24">
+          <path d="M14.5 3.5 20 9l-8.6 8.6-3.9.8.8-3.9L14.5 3.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="m5 19 3.5-3.5M4 20l2-2M15 5l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-spark" viewBox="0 0 24 24">
+          <path d="M12 2.5c.6 5.3 2.4 7.1 7.7 7.7-5.3.6-7.1 2.4-7.7 7.7-.6-5.3-2.4-7.1-7.7-7.7 5.3-.6 7.1-2.4 7.7-7.7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M19 16.5c.2 1.8.8 2.4 2.6 2.6-1.8.2-2.4.8-2.6 2.6-.2-1.8-.8-2.4-2.6-2.6 1.8-.2 2.4-.8 2.6-2.6Z" fill="currentColor" opacity=".7"/>
+        </symbol>
+        <symbol id="icon-coin" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M12 7.2v9.6M14.6 9.1c-.6-.8-1.5-1.2-2.6-1.2-1.5 0-2.5.8-2.5 2 0 2.8 5.2 1.4 5.2 4.1 0 1.3-1.1 2.2-2.7 2.2-1.2 0-2.2-.4-2.9-1.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24">
+          <path d="M12 2.8 20 6v5.4c0 4.6-3 8-8 9.8-5-1.8-8-5.2-8-9.8V6l8-3.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="m8.5 12 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="icon-flame" viewBox="0 0 24 24">
+          <path d="M13.4 2.8c.3 3-2.7 4-2.7 7 0 1.1.8 2 1.8 2 1.5 0 2.4-1.7 2.1-3.4 2.8 1.8 4.7 4.4 4.7 7 0 3.8-3.2 6.4-7.3 6.4S4.7 19.2 4.7 15.4c0-3.4 2.1-5.4 4-7.6 2-2.3 3.9-3.5 4.7-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M12 13.4c-1.6 1.5-2.4 2.7-2.4 4.1a2.5 2.5 0 0 0 5 0c0-1.3-.8-2.5-2.6-4.1Z" fill="currentColor" opacity=".65"/>
+        </symbol>
+        <symbol id="icon-potion" viewBox="0 0 24 24">
+          <path d="M9 3h6M10 3v5l-4.5 7A4 4 0 0 0 9 21h6a4 4 0 0 0 3.5-6L14 8V3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.2 15h9.6a4 4 0 0 1-.3 3H7.5a4 4 0 0 1-.3-3Z" fill="currentColor" opacity=".55"/>
+        </symbol>
+        <symbol id="icon-hourglass" viewBox="0 0 24 24">
+          <path d="M7 3h10M7 21h10M8 3v3c0 2.4 2 3.6 4 5.5-2 1.9-4 3.1-4 5.5v3M16 3v3c0 2.4-2 3.6-4 5.5 2 1.9 4 3.1 4 5.5v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="icon-book" viewBox="0 0 24 24">
+          <path d="M4 5.2c3.2-1.5 5.6-.8 8 .8 2.4-1.6 4.8-2.3 8-.8v14c-3.2-1.5-5.6-.8-8 .8-2.4-1.6-4.8-2.3-8-.8v-14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M12 6v14" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </symbol>
+        <symbol id="icon-menu" viewBox="0 0 24 24">
+          <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-sound" viewBox="0 0 24 24">
+          <path d="M4 10v4h4l5 4V6L8 10H4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M16 9a4 4 0 0 1 0 6M18.6 6.8a7.5 7.5 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-sound-off" viewBox="0 0 24 24">
+          <path d="M4 10v4h4l5 4V6L8 10H4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="m16 9 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24">
+          <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+          <path d="M20 12H4m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="icon-chevron" viewBox="0 0 24 24">
+          <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="icon-target" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="7.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+          <path d="M12 2v4M12 18v4M2 12h4M18 12h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-skull" viewBox="0 0 24 24">
+          <path d="M12 3c-4.4 0-7.5 2.8-7.5 6.8 0 2.4 1.1 4.2 2.9 5.3V18h2v2.5h5.2V18h2v-2.9c1.8-1.1 2.9-2.9 2.9-5.3C19.5 5.8 16.4 3 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="9" cy="11" r="1.6" fill="currentColor"/>
+          <circle cx="15" cy="11" r="1.6" fill="currentColor"/>
+          <path d="M10 20v-2m4 2v-2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-heart" viewBox="0 0 24 24">
+          <path d="M12 20.3S4 15.8 4 9.8a4.4 4.4 0 0 1 8-2.5 4.4 4.4 0 0 1 8 2.5c0 6-8 10.5-8 10.5Z" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-mana" viewBox="0 0 24 24">
+          <path d="M12 2.8c3.8 4.6 6.3 7.8 6.3 11A6.3 6.3 0 0 1 12 20.1a6.3 6.3 0 0 1-6.3-6.3c0-3.2 2.5-6.4 6.3-11Z" fill="currentColor"/>
+          <path d="M9 14.2c0 1.8 1.3 3 3 3" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+        </symbol>
+        <symbol id="icon-question" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M9.4 9.2A2.7 2.7 0 0 1 12 7.1c1.6 0 2.8 1 2.8 2.4 0 1.2-.7 1.8-1.6 2.4-.9.6-1.2 1.1-1.2 2.1v.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="12" cy="17.2" r="1" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-pause" viewBox="0 0 24 24">
+          <path d="M9 5v14M15 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-play" viewBox="0 0 24 24">
+          <path d="M7 4.8v14.4L19 12 7 4.8Z" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-rune" viewBox="0 0 24 24">
+          <path d="M12 2.5 21.5 12 12 21.5 2.5 12 12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M12 6v12M8.2 9.2 12 6l3.8 3.2M8.2 14.8 12 18l3.8-3.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-lock" viewBox="0 0 24 24">
+          <rect x="4.5" y="10" width="15" height="10.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M8 10V7.4a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="12" cy="15" r="1.4" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24">
+          <path d="m4.5 12.5 4.6 4.6L19.5 6.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="icon-chest" viewBox="0 0 24 24">
+          <path d="M3.5 9.5h17V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V9.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M3.5 9.5A3.5 3.5 0 0 1 7 6h10a3.5 3.5 0 0 1 3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M10.2 12.6h3.6v3.3h-3.6z" fill="currentColor"/>
+          <path d="M3.5 9.5h17" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        </symbol>
+        <symbol id="icon-key" viewBox="0 0 24 24">
+          <circle cx="8" cy="8" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <path d="m11.2 11.2 8 8m-2.6 0 1.8 1.8m-4.6-4.6 1.8 1.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+      </svg>
+
+      <!-- ============================ PANTALLA INICIAL ============================ -->
+      <section class="screen start-screen" id="start-screen" aria-label="Pantalla inicial">
+        <div class="cover-art" aria-hidden="true"></div>
+        <div class="cover-fog cover-fog-a" aria-hidden="true"></div>
+        <div class="cover-fog cover-fog-b" aria-hidden="true"></div>
+        <div class="cover-scanlines" aria-hidden="true"></div>
+        <div class="cover-vignette" aria-hidden="true"></div>
+        <div class="embers" aria-hidden="true">
+          <i style="--x:8%;--d:11s;--delay:0s;--drift:18px"></i>
+          <i style="--x:17%;--d:14s;--delay:-3s;--drift:-22px"></i>
+          <i style="--x:28%;--d:9s;--delay:-6s;--drift:14px"></i>
+          <i style="--x:41%;--d:16s;--delay:-1s;--drift:-16px"></i>
+          <i style="--x:52%;--d:12s;--delay:-8s;--drift:24px"></i>
+          <i style="--x:63%;--d:10s;--delay:-4s;--drift:-18px"></i>
+          <i style="--x:74%;--d:15s;--delay:-9s;--drift:20px"></i>
+          <i style="--x:86%;--d:13s;--delay:-2s;--drift:-14px"></i>
+          <i style="--x:93%;--d:9.5s;--delay:-7s;--drift:16px"></i>
+        </div>
+
+        <header class="start-header">
+          <div class="studio-mark">
+            <span class="studio-sigil"><svg><use href="#icon-rune"></use></svg></span>
+            <span>ARCANE FOUNDRY</span>
+          </div>
+          <div class="start-version">PROTOTIPO · FASE II</div>
+        </header>
+
+        <main class="start-main">
+          <div class="title-block">
+            <div class="title-ornament" aria-hidden="true">
+              <span class="ornament-line"></span>
+              <span class="ornament-rune">✦</span>
+              <span class="ornament-line"></span>
+            </div>
+            <p class="title-kicker">UN RPG DE FANTASÍA ARCANO</p>
+            <h1 class="game-title" aria-label="ICYFALL">
+              <span class="title-ether">ICY</span><span class="title-fall">FALL</span>
+            </h1>
+            <p class="game-subtitle">CRÓNICAS DE ICY</p>
+          </div>
+
+          <nav class="main-menu" aria-label="Menú principal">
+            <button class="menu-button is-art" type="button" data-accion="nueva" aria-label="Nueva partida">
+              <img class="menu-button-art" src="img/botones/boton_nueva_partida.png" alt="" draggable="false">
+            </button>
+            <button class="menu-button is-art" type="button" data-accion="continuar" id="btn-continuar" aria-label="Continuar" disabled>
+              <img class="menu-button-art" src="img/botones/boton_continuar.png" alt="" draggable="false">
+            </button>
+            <button class="menu-button is-art" type="button" data-accion="coleccion" aria-label="Colección" disabled>
+              <img class="menu-button-art" src="img/botones/boton_coleccion.png" alt="" draggable="false">
+            </button>
+          </nav>
+
+          <div class="start-callout">
+            <span class="callout-rule"></span>
+            <p><b>FASE II</b> · Recorre cinco laberintos y reclama los Moxes</p>
+            <span class="callout-rule"></span>
+          </div>
+        </main>
+
+        <footer class="start-footer">
+          <div class="tech-chips">
+            <span>HTML5</span><span>CSS3</span><span>JS VANILLA</span>
+          </div>
+          <div class="footer-actions">
+            <button class="footer-button" type="button" id="btn-audio-start">
+              <svg class="js-audio-on"><use href="#icon-sound"></use></svg>
+              <span class="js-audio-label">SONIDO ACTIVADO</span>
+            </button>
+            <span class="footer-copy">v0.1 · 1024 × 768</span>
+          </div>
+        </footer>
+
+        <div class="help-modal is-hidden" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
+          <div class="help-card">
+            <button class="modal-close" type="button" id="btn-help-close" aria-label="Cerrar ayuda">
+              <svg><use href="#icon-close"></use></svg>
+            </button>
+            <p class="panel-eyebrow">CÓDICE DEL LABERINTO</p>
+            <h2 id="help-title">Cómo jugar</h2>
+            <div class="help-divider"></div>
+            <div class="help-columns">
+              <div>
+                <h3>El laberinto</h3>
+                <p>Guía a tu equipo con <b>WASD</b>, las flechas o haciendo clic en el suelo. Los cuatro aliados elegidos avanzan y entran en combate.</p>
+                <h3>El combate</h3>
+                <p>Acércate al guardián de cada nivel para iniciar el encuentro. Cuando los cuatro aliados hayan actuado, los enemigos responderán. Selecciona Ataque o Magia y después elige un objetivo iluminado.</p>
+              </div>
+              <div>
+                <h3>Interrupción</h3>
+                <p>Si un enemigo empieza a lanzar magia, Demonic Tutor podrá anular el hechizo gastando maná. La reacción también se prepara desde su habilidad especial.</p>
+                <h3>Objetivo de la fase</h3>
+                <p>Supera los cinco laberintos y reclama los Moxes Emerald, Pearl, Sapphire, Ruby y Jet. Cada Mox abre el camino al siguiente nivel; los cinco juntos abren el escape.</p>
+              </div>
+            </div>
+            <p class="help-footnote">Consejo: pulsa <b>Esc</b> para cancelar un objetivo o cerrar un panel.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ MAPA EXPLORABLE ============================ -->
+      <section class="screen map-screen is-hidden" id="map-screen" aria-label="Mazmorra de los Moxes">
+        <header class="battle-topbar map-topbar">
+          <div class="location-block">
+            <button type="button" class="topbar-button map-back" id="btn-map-menu" title="Volver al menú" aria-label="Volver al menú">
+              <svg><use href="#icon-arrow-left"></use></svg>
+            </button>
+            <span class="location-sigil"><svg><use href="#icon-rune"></use></svg></span>
+          </div>
+
+          <div class="topbar-actions">
+            <div class="map-moxes" id="map-moxes" aria-label="Moxes conseguidos"></div>
+            <div class="map-keys" id="map-keys" aria-label="Llaves de región"></div>
+            <div class="map-resource map-resource-pair" title="Nivel y experiencia del equipo">
+              <svg><use href="#icon-spark"></use></svg>
+              <b id="map-level">NV 1</b>
+              <span>·</span>
+              <b id="map-xp">0/100</b>
+            </div>
+            <div class="map-resource is-vida" title="Pócima Vida">
+              <img class="hud-potion-icon" src="img/pocimas/pocima_verde.png" alt="">
+              <b id="map-potions">0</b>
+            </div>
+            <div class="map-resource is-plus" title="Poción Vida Plus">
+              <img class="hud-potion-icon" src="img/pocimas/pocima_roja.png" alt="">
+              <b id="map-plus-potions">0</b>
+            </div>
+            <div class="map-resource is-mana" title="Poción Maná">
+              <img class="hud-potion-icon" src="img/pocimas/pocima_azul.png" alt="">
+              <b id="map-mana-potions">0</b>
+            </div>
+            <div class="map-resource is-furia" title="Poción Furia (negra)">
+              <img class="hud-potion-icon" src="img/pocimas/pocima_negra.png" alt="">
+              <b id="map-furia-potions">0</b>
+            </div>
+            <div class="map-resource is-escudo" title="Poción Escudo (rosa)">
+              <img class="hud-potion-icon" src="img/pocimas/pocima_rosa.png" alt="">
+              <b id="map-escudo-potions">0</b>
+            </div>
+            <div class="map-resource is-eter" title="Poción Éter (amarilla)">
+              <img class="hud-potion-icon" src="img/pocimas/pocima_amarilla.png" alt="">
+              <b id="map-eter-potions">0</b>
+            </div>
+            <div class="map-resource is-oro" title="Oro">
+              <svg><use href="#icon-coin"></use></svg>
+              <b id="map-gold">0</b>
+            </div>
+            <button type="button" class="topbar-button" id="btn-help-map" title="Cómo jugar" aria-label="Cómo jugar">
+              <svg><use href="#icon-question"></use></svg>
+            </button>
+            <button type="button" class="topbar-button" id="btn-audio-map" title="Activar o silenciar sonido" aria-label="Activar o silenciar sonido">
+              <svg class="js-audio-on"><use href="#icon-sound"></use></svg>
+            </button>
+          </div>
+
+          <div class="map-actions">
+            <button type="button" class="topbar-button map-actions-toggle" id="btn-map-actions" title="Opciones de partida" aria-label="Opciones de partida" aria-haspopup="menu" aria-expanded="false">
+              <svg><use href="#icon-menu"></use></svg>
+            </button>
+            <div class="map-actions-menu is-hidden" id="map-actions-menu" role="menu">
+              <button type="button" id="btn-map-save" role="menuitem">GUARDAR</button>
+              <button type="button" id="btn-map-main-menu" role="menuitem">MEN&Uacute; PRINCIPAL</button>
+            </div>
+          </div>
+        </header>
+
+        <main class="map-main">
+          <div class="map-viewport" id="map-viewport" tabindex="0" aria-label="Exploración de la mazmorra">
+            <canvas class="map-canvas" id="map-canvas" aria-hidden="true"></canvas>
+            <div class="map-world" id="map-world">
+              <div class="map-floor-glow" aria-hidden="true"></div>
+              <div class="map-decor" id="map-decor" aria-hidden="true"></div>
+              <div class="map-walls" id="map-walls" aria-hidden="true"></div>
+              <svg class="map-routes" id="map-routes" width="1368" height="936" viewBox="0 0 1368 936" aria-hidden="true"></svg>
+              <div class="map-fog" id="map-fog" aria-hidden="true"></div>
+              <div class="map-encounters" id="map-encounters"></div>
+              <div class="map-chests" id="map-chests"></div>
+              <div class="map-nodes" id="map-nodes"></div>
+              <div class="map-followers" id="map-followers" aria-hidden="true"></div>
+              <div class="map-player" id="map-player">
+                <span class="map-avatar"><img id="map-avatar-img" src="img/personajes/erhnam-djinn.png" alt="Lider del equipo" draggable="false"></span>
+              </div>
+            </div>
+
+            <canvas class="map-foreground" id="map-foreground" aria-hidden="true"></canvas>
+
+            <div class="map-vignette" aria-hidden="true"></div>
+            <div class="map-mist map-mist-a" aria-hidden="true"></div>
+            <div class="map-mist map-mist-b" aria-hidden="true"></div>
+            <div class="map-embers" aria-hidden="true">
+              <i style="--x:12%;--d:9s;--delay:-2s"></i>
+              <i style="--x:29%;--d:13s;--delay:-6s"></i>
+              <i style="--x:47%;--d:11s;--delay:-4s"></i>
+              <i style="--x:64%;--d:15s;--delay:-9s"></i>
+              <i style="--x:81%;--d:10s;--delay:-1s"></i>
+              <i style="--x:92%;--d:14s;--delay:-7s"></i>
+            </div>
+
+            <div class="map-hud">
+              <div class="map-minimap">
+                <div class="map-minimap-head"><span>MAZMORRA</span><b id="map-minimap-sector">LA ENCRUCIJADA</b></div>
+                <div class="map-minimap-canvas" id="map-minimap-canvas"></div>
+              </div>
+            </div>
+
+            <div class="map-prompt is-hidden" id="map-prompt">
+              <div class="map-prompt-copy">
+                <p class="panel-eyebrow" id="map-prompt-kicker">NODO CERCANO</p>
+                <h3 id="map-prompt-title">—</h3>
+                <p id="map-prompt-sub">—</p>
+              </div>
+              <button type="button" class="rune-button is-gold" id="btn-map-enter">ENTRAR</button>
+            </div>
+
+            <div class="map-transition is-hidden" id="map-transition" aria-hidden="true">
+              <span class="map-transition-rune">✦</span>
+              <strong id="map-transition-title">¡EMBOSCADA!</strong>
+              <p id="map-transition-text">Las criaturas bloquean el paso.</p>
+            </div>
+
+            <div class="map-object-panel is-hidden" id="map-object-panel" role="dialog" aria-modal="true" aria-labelledby="map-object-title">
+              <div class="map-object-card">
+                <p class="panel-eyebrow" id="map-object-kicker">RELIQUIA</p>
+                <h3 id="map-object-title">—</h3>
+                <p class="map-object-text" id="map-object-text">—</p>
+                <div class="map-object-loot" id="map-object-loot"></div>
+                <button type="button" class="rune-button is-gold" id="btn-map-object-close">CONTINUAR</button>
+              </div>
+            </div>
+
+            <div class="map-dpad" aria-label="Controles de movimiento">
+              <button type="button" data-dir="up" aria-label="Mover arriba">▲</button>
+              <button type="button" data-dir="left" aria-label="Mover izquierda">◀</button>
+              <button type="button" data-dir="down" aria-label="Mover abajo">▼</button>
+              <button type="button" data-dir="right" aria-label="Mover derecha">▶</button>
+            </div>
+          </div>
+        </main>
+
+        <footer class="map-party-bar" aria-label="Estado del equipo">
+          <div class="map-party-head">
+            <span>TU EQUIPO</span>
+          </div>
+          <div class="map-party" id="map-party"></div>
+        </footer>
+
+        <div class="character-modal is-hidden" id="character-modal" role="dialog" aria-modal="true" aria-labelledby="character-name">
+          <div class="character-card">
+            <button class="modal-close" type="button" id="btn-character-close" aria-label="Cerrar ficha">
+              <svg><use href="#icon-close"></use></svg>
+            </button>
+            <div class="character-head">
+              <span class="character-portrait"><img id="character-portrait" src="img/personajes/erhnam-djinn.png" alt=""></span>
+              <div class="character-id">
+                <p class="panel-eyebrow">FICHA DEL ALIADO</p>
+                <h2 id="character-name">NOMBRE</h2>
+                <p class="character-sub" id="character-sub">Clase</p>
+                <div class="character-bars">
+                  <span class="character-bar is-hp"><i id="character-hp-bar"></i></span>
+                  <span class="character-bar is-mp"><i id="character-mp-bar"></i></span>
+                </div>
+                <p class="character-vitals" id="character-vitals">PV · PM</p>
+              </div>
+            </div>
+            <div class="character-body">
+              <section class="character-section">
+                <h3>HECHIZOS</h3>
+                <div class="character-spells" id="character-spells"></div>
+              </section>
+              <section class="character-section">
+                <h3>OBJETOS</h3>
+                <div class="character-items" id="character-items"></div>
+                <p class="character-transfer-head" id="character-transfer-head">ENTREGAR A</p>
+                <div class="character-transfer" id="character-transfer"></div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ PANTALLA DE BATALLA ============================ -->
+      <section class="screen battle-screen is-hidden" id="battle-screen" aria-label="Combate">
+        <header class="battle-topbar">
+          <div class="location-block">
+            <span class="location-sigil"><svg><use href="#icon-rune"></use></svg></span>
+            <div>
+              <p class="topbar-eyebrow" id="battle-chapter">CAPÍTULO II · EL LABERINTO DE LOS MOXES</p>
+              <h2 class="location-name" id="battle-location">FOSO ESMERALDA <span>· NIVEL I</span></h2>
+            </div>
+          </div>
+
+          <div class="round-block">
+            <div class="round-label">RONDA</div>
+            <div class="round-number" id="round-number">01</div>
+            <div class="turn-pips" id="turn-pips" aria-label="Acciones del equipo"></div>
+          </div>
+
+          <div class="topbar-actions">
+            <button type="button" class="topbar-button" id="btn-help-battle" title="Cómo jugar" aria-label="Cómo jugar">
+              <svg><use href="#icon-question"></use></svg>
+            </button>
+            <button type="button" class="topbar-button" id="btn-audio-battle" title="Activar o silenciar sonido" aria-label="Activar o silenciar sonido">
+              <svg class="js-audio-on"><use href="#icon-sound"></use></svg>
+            </button>
+            <button type="button" class="topbar-button topbar-button-wide" id="btn-menu-battle">
+              <svg><use href="#icon-menu"></use></svg><span>MENÚ</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="battlefield" id="battlefield">
+          <div class="scene" aria-hidden="true">
+            <div class="scene-bg"></div>
+            <div class="scene-shade"></div>
+            <div class="scene-torch torch-left"></div>
+            <div class="scene-torch torch-right"></div>
+            <div class="scene-mist mist-1"></div>
+            <div class="scene-mist mist-2"></div>
+            <div class="scene-mist mist-3"></div>
+            <div class="scene-particles">
+              <i style="--x:10%;--y:76%;--d:9s;--delay:-2s"></i>
+              <i style="--x:21%;--y:88%;--d:13s;--delay:-7s"></i>
+              <i style="--x:35%;--y:80%;--d:11s;--delay:-4s"></i>
+              <i style="--x:52%;--y:92%;--d:15s;--delay:-9s"></i>
+              <i style="--x:66%;--y:78%;--d:10s;--delay:-1s"></i>
+              <i style="--x:78%;--y:86%;--d:14s;--delay:-6s"></i>
+              <i style="--x:90%;--y:74%;--d:12s;--delay:-3s"></i>
+            </div>
+          </div>
+
+          <div class="battle-ticker" id="battle-ticker" aria-live="polite">
+            <span class="ticker-rune">✦</span>
+            <span class="ticker-text" id="ticker-text">La cripta contiene la respiración...</span>
+          </div>
+
+          <div class="phase-flag" id="phase-flag">
+            <span class="phase-dot"></span>
+            <span id="phase-label">TURNO DEL EQUIPO</span>
+          </div>
+
+          <div class="enemies-layer" id="enemies-layer"></div>
+          <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+
+          <aside class="action-panel" id="action-panel" aria-label="Menú de acciones">
+            <div class="panel-corner corner-tl"></div>
+            <div class="panel-corner corner-tr"></div>
+            <div class="panel-corner corner-bl"></div>
+            <div class="panel-corner corner-br"></div>
+            <header class="action-header">
+              <div class="action-portrait" id="action-portrait"></div>
+              <div>
+                <p class="panel-eyebrow" id="action-eyebrow">TURNO DEL ALIADO</p>
+                <h3 id="action-hero-name">DEMONIC HORDES</h3>
+              </div>
+              <span class="action-element" id="action-element">NEGRO</span>
+            </header>
+            <div class="action-body" id="action-body"></div>
+            <p class="action-detail" id="action-detail">Elige una acción para el aliado seleccionado.</p>
+          </aside>
+
+          <div class="target-prompt is-hidden" id="target-prompt">
+            <span class="target-icon"><svg><use href="#icon-target"></use></svg></span>
+            <div>
+              <p class="panel-eyebrow">SELECCIONA OBJETIVO</p>
+              <span id="target-text">Elige un enemigo.</span>
+            </div>
+            <button type="button" class="prompt-cancel" id="btn-cancel-target">CANCELAR <kbd>ESC</kbd></button>
+          </div>
+
+          <div class="reaction-modal is-hidden" id="reaction-modal" role="dialog" aria-modal="true" aria-labelledby="reaction-title">
+            <div class="reaction-card">
+              <div class="reaction-sigil"><svg><use href="#icon-spark"></use></svg></div>
+              <p class="panel-eyebrow danger">INTERRUPCIÓN DISPONIBLE</p>
+              <h3 id="reaction-title">¡HECHIZO ENEMIGO!</h3>
+              <p class="reaction-text" id="reaction-text">El Mago Oscuro comienza a invocar una descarga de sombra.</p>
+              <p class="reaction-cost" id="reaction-cost"><svg><use href="#icon-mana"></use></svg> COSTE: <b>12 PM</b> · DEMONIC TUTOR</p>
+              <div class="reaction-actions">
+                <button type="button" class="rune-button is-danger" id="btn-counter-yes">CONTRAHECHIZO</button>
+                <button type="button" class="rune-button is-quiet" id="btn-counter-no">DEJAR PASAR</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="battle-overlay is-hidden" id="battle-overlay">
+            <div class="result-card">
+              <p class="panel-eyebrow" id="result-eyebrow">EL GUARDIÁN HA CAÍDO</p>
+              <h2 id="result-title">VICTORIA</h2>
+              <div class="result-divider"><span></span><b>✦</b><span></span></div>
+              <p class="result-text" id="result-text"></p>
+              <p class="result-reward is-hidden" id="result-reward"></p>
+              <div class="result-stats" id="result-stats"></div>
+              <div class="result-actions">
+                <button type="button" class="rune-button is-gold" id="btn-result-primary">VOLVER AL MAPA</button>
+                <button type="button" class="rune-button is-quiet is-hidden" id="btn-result-map">VOLVER AL MAPA</button>
+                <button type="button" class="rune-button is-quiet" id="btn-return-menu">MENÚ PRINCIPAL</button>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <section class="team-panel" aria-label="Estado del equipo">
+          <header class="team-header">
+            <div class="team-title">
+              <span class="team-title-rune">◆</span>
+              <span>TU EQUIPO</span>
+            </div>
+            <p class="team-hint" id="team-hint">ELIGE UN ALIADO PARA ACTUAR</p>
+            <div class="team-actions">
+              <span id="actions-counter">0 / 4 ACCIONES</span>
+              <span class="team-actions-pips" id="team-action-pips"></span>
+            </div>
+          </header>
+          <div class="team-grid" id="team-grid"></div>
+        </section>
+      </section>
+
+      <div class="help-modal is-hidden" id="prologue-modal" role="dialog" aria-modal="true" aria-label="Prólogo">
+        <div class="prologue-card">
+          <div class="prologue-scroll">
+            <div class="prologue-body">
+              <p class="prologue-eyebrow">PRÓLOGO</p>
+              <h2 class="prologue-title">LA CAÍDA DEL EQUILIBRIO</h2>
+              <div class="prologue-divider" aria-hidden="true"></div>
+              <p>Antes de que existiera el tiempo, antes de que los mundos tuvieran nombre y los planos se separasen, cinco fuerzas primordiales mantenían el equilibrio de toda la existencia.</p>
+              <p>Cinco reliquias de poder inconmensurable: los cinco Moxes.</p>
+              <p>El Mox de Perla, el Mox de Zafiro, el Mox de Rubí, el Mox de Esmeralda y el Mox de Azabache.</p>
+              <p>Cada uno representaba una esencia del maná. Juntos formaban el corazón de la creación. Su energía alimentaba la vida, mantenía la armonía entre los cinco colores y contenía las fuerzas que amenazaban con consumir los planos.</p>
+              <p>Pero el equilibrio se rompió.</p>
+              <p>Una noche, bajo un cielo desgarrado por tormentas de maná, alguien consiguió sustraer los cinco Moxes de su santuario ancestral. Nadie conoce la identidad del ladrón. Nadie sabe qué oscuro propósito persigue.</p>
+              <p>Lo único que se sabe es que, desde aquel instante, el mundo comenzó a cambiar.</p>
+              <p>El blanco, antaño símbolo de justicia, se convirtió en una tiranía implacable.<br>El azul, que representaba el conocimiento, cayó en la obsesión por el control absoluto.<br>El negro, alimentado por la ambición y la muerte, extendió su corrupción sobre los vivos.<br>El rojo, antes pasión y libertad, se transformó en una furia destructora.<br>Y el verde, esencia de la naturaleza y la vida, comenzó a engendrar criaturas salvajes que devoraban todo a su paso.</p>
+              <p>Los cinco colores habían sucumbido a la oscuridad.</p>
+              <p>Los reinos cayeron. Las criaturas se corrompieron. Los antiguos aliados se enfrentaron entre sí. Y los hechizos que una vez protegieron la existencia se convirtieron en instrumentos de destrucción.</p>
+              <p>Sin los Moxes, ya no existía equilibrio. Solo quedaba el caos.</p>
+              <p class="prologue-ending">Y así comenzó una era de oscuridad, en la que solo cuatro almas se atreverían a desafiar el destino y enfrentarse a los cinco colores corrompidos.<br><br>Su misión: recuperar los cinco Moxes, devolverlos a su santuario y restaurar el equilibrio antes de que los planos sean consumidos para siempre.</p>
+              <div class="prologue-actions">
+                <button type="button" class="prologue-start" id="btn-prologue-start">COMENZAR</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+      <div class="screen-loader is-hidden" id="screen-loader" aria-hidden="true">
+        <div class="loader-sigil"><svg><use href="#icon-rune"></use></svg></div>
+        <p id="loader-text">ABRIENDO LOS LABERINTOS...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/habilidades.js"></script>
+<script src="js/personajes.js?v=20261210-6"></script>
+  <script src="js/animaciones.js?v=20261210-4"></script>
+<script src="js/objetos.js?v=20261214-1"></script>
+  <script src="js/enemigos.js?v=20261210-5"></script>
+<script src="js/encuentros.js?v=20261214-1"></script>
+<script src="js/cartas.js"></script>
+<script src="js/combate.js?v=20261214-1"></script>
+<script src="js/exploracion.js?v=20261214-1"></script>
+  <script src="js/mazmorra.js?v=20261214-7"></script>
+<script src="js/mapa.js?v=20261214-5"></script>
+  <script src="js/interfaz.js?v=20261210-5"></script>
+<script src="js/main.js?v=20261214-3"></script>
+</body>
+</html>
+
+

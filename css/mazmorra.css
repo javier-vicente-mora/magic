@@ -1,0 +1,282 @@
+/* ==========================================================================
+   MAZMORRA DE LOS CINCO MOXES · capa visual sobre exploracion.css
+   El entorno se dibuja en un canvas; el mundo DOM solo conserva jugador,
+   marcadores, nodos y HUD.
+   ========================================================================== */
+
+.map-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #04050a;
+  pointer-events: none;
+}
+
+.map-world {
+  z-index: 2 !important;
+  overflow: hidden !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+.map-world::before,
+.map-world::after {
+  display: none !important;
+}
+
+.map-floor-glow,
+.map-walls,
+.map-decor,
+.map-fog,
+.map-routes,
+.map-dpad {
+  display: none !important;
+}
+
+/* ------------------------------ LLAVES ------------------------------ */
+
+.map-keys {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 29px;
+  padding: 0 6px;
+  background: rgba(9, 11, 18, 0.72);
+  border: 1px solid rgba(215, 173, 85, 0.18);
+}
+
+.map-key {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  color: rgba(236, 226, 204, 0.22);
+  border: 1px solid rgba(215, 173, 85, 0.16);
+  border-radius: 50%;
+  transition: color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.map-key svg {
+  width: 11px;
+  height: 11px;
+}
+
+.map-key.is-obtenida {
+  color: var(--key-color, #f6dc91);
+  border-color: var(--key-color, #d7ad55);
+  box-shadow: 0 0 7px var(--key-color, #d7ad55);
+}
+
+/* ------------------------------ NODOS Y MARCADORES ------------------------------ */
+
+.map-node.is-fogged {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.map-chest-marker.is-llave .map-chest-icon {
+  color: var(--chest-color, #f6dc91);
+  border-color: var(--chest-color, rgba(215, 173, 85, 0.7));
+  box-shadow:
+    0 0 0 3px rgba(215, 173, 85, 0.08),
+    0 0 20px var(--chest-color, rgba(215, 173, 85, 0.4));
+}
+
+.map-chest-marker.is-llave .map-chest-glow {
+  background: radial-gradient(circle, var(--chest-color, rgba(215, 173, 85, 0.28)), transparent 68%);
+  opacity: 0.9;
+}
+
+.map-chest-marker.is-llave .map-marker-label {
+  color: var(--chest-color, #f6dc91);
+  border-color: var(--chest-color, rgba(215, 173, 85, 0.4));
+}
+
+/* ------------------------------ MINIMAPA ------------------------------ */
+
+.map-minimap-canvas {
+  background: #05060b !important;
+}
+
+.map-minimap-real {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ------------------------------ PRIMER PLANO ------------------------------ */
+
+.map-foreground {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ------------------------------ LLEGADA EN TORBELLINO ------------------------------ */
+
+.map-player.is-arriving {
+  pointer-events: none;
+  animation: mapTorbellinoLlegada 2.8s cubic-bezier(0.18, 0.8, 0.28, 1) both;
+}
+
+.map-followers.is-arriving {
+  pointer-events: none;
+  animation: mapTorbellinoAcomp 2.8s ease-out both;
+}
+
+@keyframes mapTorbellinoLlegada {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -132%) scale(0.78) rotate(-7deg);
+  }
+  22% {
+    opacity: 0.55;
+    transform: translate(-50%, -112%) scale(0.9) rotate(5deg);
+  }
+  48% {
+    opacity: 1;
+    transform: translate(-50%, -91%) scale(1.04) rotate(-2deg);
+  }
+  68% {
+    transform: translate(-50%, -98%) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -96%) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes mapTorbellinoAcomp {
+  0% {
+    opacity: 0;
+    filter: blur(5px);
+  }
+  40% {
+    opacity: 0.45;
+    filter: blur(2px);
+  }
+  72% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* ------------------------------ PANEL DE OBJETO ------------------------------ */
+
+.map-object-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 32;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(44, 34, 18, 0.34), rgba(2, 3, 7, 0.84) 62%),
+    rgba(2, 3, 7, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.map-object-panel.is-hidden {
+  display: none;
+}
+
+.map-object-card {
+  position: relative;
+  width: min(430px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  padding: 22px 24px 20px;
+  background:
+    linear-gradient(180deg, rgba(20, 21, 32, 0.98), rgba(7, 8, 13, 0.99));
+  border: 1px solid rgba(215, 173, 85, 0.5);
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.7),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    inset 0 0 42px rgba(215, 173, 85, 0.05);
+  animation: mapObjectIn 200ms ease-out both;
+}
+
+.map-object-card::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, var(--gold), transparent);
+}
+
+.map-object-card h3 {
+  margin: 4px 0 10px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  color: var(--gold-bright);
+}
+
+.map-object-text {
+  margin: 0 0 14px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(213, 199, 173, 0.8);
+}
+
+.map-object-loot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.map-object-loot:empty {
+  display: none;
+}
+
+.map-object-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.8px;
+  color: var(--gold-bright);
+  background: rgba(215, 173, 85, 0.08);
+  border: 1px solid rgba(215, 173, 85, 0.3);
+}
+
+.map-object-chip.is-xp {
+  color: #b9e3ff;
+  background: rgba(120, 190, 255, 0.08);
+  border-color: rgba(120, 190, 255, 0.3);
+}
+
+.map-object-card .rune-button {
+  width: 100%;
+}
+
+@keyframes mapObjectIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+

@@ -1,0 +1,360 @@
+/* ==========================================================================
+   ETHERFALL · ESTILOS GLOBALES
+   Base compartida, tipografía, escenario escalable y componentes comunes.
+   ========================================================================== */
+
+:root {
+  --bg-deep: #05050a;
+  --bg-night: #080912;
+  --ink: #f1e7d2;
+  --ink-soft: #cbbda4;
+  --muted: #918673;
+  --gold: #d7ad55;
+  --gold-bright: #f6dc91;
+  --gold-dim: #8e6a2d;
+  --gold-dark: #5f431d;
+  --panel: #0b0e17;
+  --panel-soft: #101522;
+  --panel-blue: #0b1424;
+  --line: rgba(215, 173, 85, 0.34);
+  --line-soft: rgba(215, 173, 85, 0.14);
+  --blue: #5ec8ff;
+  --blue-deep: #2e6fd8;
+  --red: #ef634b;
+  --red-deep: #a12e25;
+  --purple: #ca7bff;
+  --green: #8ade82;
+  --bone: #e5d9bd;
+
+  --font-display: "Cinzel", "Palatino Linotype", "Book Antiqua", serif;
+  --font-ui: "Press Start 2P", "Consolas", "Courier New", monospace;
+  --font-body: "VT323", "Consolas", "Courier New", monospace;
+
+  --game-scale: 1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--bg-deep);
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 1.25;
+  -webkit-font-smoothing: none;
+  text-rendering: optimizeSpeed;
+  user-select: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+  fill: none;
+}
+
+.svg-library {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* Fondo exterior del "monitor" y escalado del escenario lógico 1024 × 768. */
+.page-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 45%, transparent 38%, rgba(0, 0, 0, 0.5) 100%),
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.014) 0 1px, transparent 1px 3px);
+}
+
+.game-viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 30%, #13101d 0%, #07070c 52%, #020204 100%);
+}
+
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1024px;
+  height: 768px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  transform: translate(-50%, -50%) scale(var(--game-scale));
+  transform-origin: center center;
+  background: #07070d;
+  box-shadow:
+    0 0 0 1px #24202c,
+    0 0 0 4px #08070b,
+    0 0 0 5px #1b1821,
+    0 35px 120px rgba(0, 0, 0, 0.9);
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+}
+
+.screen-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: #05050a;
+  color: var(--gold);
+}
+
+.screen-loader p {
+  font-family: var(--font-ui);
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  animation: loaderText 1.4s ease-in-out infinite alternate;
+}
+
+.loader-sigil {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  font-size: 48px;
+  color: var(--gold-bright);
+  filter: drop-shadow(0 0 16px rgba(215, 173, 85, 0.5));
+  animation: loaderSpin 3s linear infinite;
+}
+
+/* Utilidades tipográficas compartidas. */
+.panel-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 6px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.panel-eyebrow.danger {
+  color: #ff8f7a;
+}
+
+.rune-button {
+  position: relative;
+  min-height: 40px;
+  padding: 0 22px;
+  font-family: var(--font-ui);
+  font-size: 7px;
+  letter-spacing: 1px;
+  color: var(--ink);
+  background:
+    linear-gradient(180deg, rgba(32, 38, 55, 0.96), rgba(12, 15, 24, 0.98));
+  border: 1px solid rgba(215, 173, 85, 0.35);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.035),
+    0 4px 14px rgba(0, 0, 0, 0.4);
+  transition: transform 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.rune-button::before,
+.rune-button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border: 1px solid var(--gold-dim);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.rune-button::before {
+  left: 8px;
+}
+
+.rune-button::after {
+  right: 8px;
+}
+
+.rune-button:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 0 18px rgba(215, 173, 85, 0.14);
+}
+
+.rune-button.is-gold {
+  color: #1b1205;
+  background: linear-gradient(180deg, #f0d184, #c3923c);
+  border-color: #ffe3a1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.rune-button.is-gold:hover {
+  color: #120c03;
+  box-shadow: 0 0 24px rgba(246, 220, 145, 0.28);
+}
+
+.rune-button.is-danger {
+  background: linear-gradient(180deg, #5a1a20, #290b10);
+  border-color: rgba(255, 122, 98, 0.55);
+  color: #ffd5c9;
+}
+
+.rune-button.is-quiet {
+  color: var(--ink-soft);
+  background: rgba(8, 10, 17, 0.85);
+}
+
+/* Avisos flotantes. */
+.toast-stack {
+  position: absolute;
+  top: 66px;
+  right: 18px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  pointer-events: none;
+}
+
+.toast {
+  min-width: 200px;
+  max-width: 360px;
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--ink);
+  background: rgba(8, 10, 17, 0.94);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  animation: toastIn 220ms ease-out both;
+}
+
+.toast.is-danger {
+  border-left-color: var(--red);
+  color: #ffd8cd;
+}
+
+.toast.is-magic {
+  border-left-color: var(--blue);
+  color: #d9f4ff;
+}
+
+.toast.is-leaving {
+  animation: toastOut 260ms ease-in both;
+}
+
+.is-shaking {
+  animation: shake 260ms ease-in-out;
+}
+
+/* Scrollbar retro para listas. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-dim) #090b12;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090b12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--gold-dim), #3b2c16);
+  border: 1px solid #12131b;
+}
+
+/* Animaciones globales reutilizables. */
+@keyframes loaderSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loaderText {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(18px); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+}
+
+@keyframes idleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes softPulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.97); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
