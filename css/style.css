@@ -31,6 +31,8 @@
   --font-body: "VT323", "Consolas", "Courier New", monospace;
 
   --game-scale: 1;
+  --vv-ancho: 100vw;
+  --vv-alto: 100vh;
 }
 
 * {
@@ -39,8 +41,8 @@
 
 html,
 body {
-  width: 100%;
-  height: 100%;
+  width: var(--vv-ancho);
+  height: var(--vv-alto);
 }
 
 body {
@@ -54,6 +56,8 @@ body {
   -webkit-font-smoothing: none;
   text-rendering: optimizeSpeed;
   user-select: none;
+  touch-action: manipulation;
+  overscroll-behavior: none;
 }
 
 button {
@@ -114,8 +118,12 @@ svg {
 
 .game-viewport {
   position: fixed;
-  inset: 0;
+  left: 0;
+  top: 0;
+  width: var(--vv-ancho);
+  height: var(--vv-alto);
   overflow: hidden;
+  touch-action: none;
   background:
     radial-gradient(circle at 50% 30%, #13101d 0%, #07070c 52%, #020204 100%);
 }

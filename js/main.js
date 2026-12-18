@@ -40,15 +40,29 @@
   /* ------------------------------------------------------------------ */
 
   function ajustarEscala() {
-    const vista = window.visualViewport;
-    const ancho = vista && vista.width ? vista.width : window.innerWidth;
-    const alto = vista && vista.height ? vista.height : window.innerHeight;
+    const esTactil =
+      window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
+    const anchoPantalla = screen.width || window.innerWidth;
+    const altoPantalla = screen.height || window.innerHeight;
+    const horizontal =
+      (screen.orientation && screen.orientation.type.indexOf("landscape") === 0) ||
+      Math.abs(window.orientation || 0) === 90 ||
+      window.innerWidth > window.innerHeight;
+    const ancho = esTactil && horizontal
+      ? Math.max(anchoPantalla, altoPantalla)
+      : esTactil
+        ? Math.min(anchoPantalla, altoPantalla)
+        : window.innerWidth;
+    const alto = esTactil && horizontal
+      ? Math.min(anchoPantalla, altoPantalla)
+      : esTactil
+        ? Math.max(anchoPantalla, altoPantalla)
+        : window.innerHeight;
     const escala = Math.min(ancho / 1024, alto / 768);
     document.documentElement.style.setProperty("--game-scale", String(escala));
-    document.documentElement.classList.toggle(
-      "es-tactil",
-      window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0
-    );
+    document.documentElement.style.setProperty("--vv-ancho", `${ancho}px`);
+    document.documentElement.style.setProperty("--vv-alto", `${alto}px`);
+    document.documentElement.classList.toggle("es-tactil", esTactil);
     document.documentElement.classList.toggle("es-vertical", alto > ancho);
   }
 
@@ -929,9 +943,16 @@
     try {
       ajustarEscala();
       window.addEventListener("resize", ajustarEscala);
-      window.addEventListener("orientationchange", function () { setTimeout(ajustarEscala, 120); });
+      window.addEventListener("orientationchange", function () {
+        ajustarEscala();
+        setTimeout(ajustarEscala, 120);
+        setTimeout(ajustarEscala, 400);
+        setTimeout(ajustarEscala, 900);
+      });
+      document.addEventListener("gesturestart", function (evento) { evento.preventDefault(); }, { passive: false });
       if (window.visualViewport && window.visualViewport.addEventListener) {
         window.visualViewport.addEventListener("resize", ajustarEscala);
+        window.visualViewport.addEventListener("scroll", ajustarEscala);
       }
       moverAyudaAlEscenario();
       const desbloquearAudio = function () { try { Audio.desbloquear(); } catch (e) {} };

@@ -314,8 +314,7 @@
   let encuentroActivo = null;
   let objetivo = null;
   let panelObjetoAbierto = false;
-  let aperturaPanelObjeto = 0;
-  let puntoAperturaPanel = null;
+  let ignorarCierrePanel = false;
   let camara = { x: 0, y: 0 };
   let senderos = [];
   let seguidores = [];
@@ -2069,7 +2068,7 @@
       return;
     }
     panelObjetoAbierto = true;
-    aperturaPanelObjeto = performance.now();
+    ignorarCierrePanel = true;
     teclas.clear();
     objetivo = null;
     jugador.moviendo = false;
@@ -2080,9 +2079,6 @@
       return '<span class="map-object-chip' + (entrada.xp ? " is-xp" : "") + '">' + esc(entrada.texto) + "</span>";
     }).join("");
     refs.objectPanel.classList.remove("is-hidden");
-    if (refs.objectClose) {
-      refs.objectClose.focus({ preventScroll: true });
-    }
     if (refs.prompt) {
       refs.prompt.classList.add("is-hidden");
     }
@@ -2090,6 +2086,7 @@
 
   function cerrarPanelObjeto() {
     panelObjetoAbierto = false;
+    ignorarCierrePanel = false;
     if (refs.objectPanel) {
       refs.objectPanel.classList.add("is-hidden");
     }
@@ -5645,10 +5642,8 @@
       evento.preventDefault();
       const punto = puntoDelEvento(evento);
       punteroMapa = evento.pointerId;
-      puntoAperturaPanel = { x: evento.clientX, y: evento.clientY };
       arrastrandoMapa = !interactuarEnPunto(punto.x, punto.y);
       if (arrastrandoMapa) {
-        puntoAperturaPanel = null;
         caminarHacia(punto.x, punto.y);
       }
       if (refs.viewport.setPointerCapture) {
@@ -5708,14 +5703,11 @@
         if (evento.target !== refs.objectPanel) {
           return;
         }
-        const reciente = performance.now() - aperturaPanelObjeto < 700;
-        const mismoPunto =
-          puntoAperturaPanel &&
-          Math.hypot(evento.clientX - puntoAperturaPanel.x, evento.clientY - puntoAperturaPanel.y) < 24;
-        puntoAperturaPanel = null;
-        if (!reciente || !mismoPunto) {
-          cerrarPanelObjeto();
+        if (ignorarCierrePanel) {
+          ignorarCierrePanel = false;
+          return;
         }
+        cerrarPanelObjeto();
       });
     }
     if (refs.characterModal) {
