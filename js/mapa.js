@@ -284,7 +284,8 @@
 
   const refs = {};
   const teclas = new Set();
-  const direccionPad = new Set();
+  let punteroMapa = null;
+  let arrastrandoMapa = false;
 
   let iniciado = false;
   let corriendo = false;
@@ -313,6 +314,8 @@
   let encuentroActivo = null;
   let objetivo = null;
   let panelObjetoAbierto = false;
+  let aperturaPanelObjeto = 0;
+  let puntoAperturaPanel = null;
   let camara = { x: 0, y: 0 };
   let senderos = [];
   let seguidores = [];
@@ -1079,7 +1082,6 @@
     fichaObjetoId = null;
     objetivo = null;
     teclas.clear();
-    direccionPad.clear();
     jugador.moviendo = false;
     refs.characterModal.classList.remove("is-hidden");
     renderizarFicha();
@@ -2067,8 +2069,8 @@
       return;
     }
     panelObjetoAbierto = true;
+    aperturaPanelObjeto = performance.now();
     teclas.clear();
-    direccionPad.clear();
     objetivo = null;
     jugador.moviendo = false;
     refs.objectKicker.textContent = datos.kicker || "RELIQUIA";
@@ -2514,7 +2516,6 @@
     entrando = true;
     objetivo = null;
     teclas.clear();
-    direccionPad.clear();
     jugador.moviendo = false;
     refs.transitionTitle.textContent = "GUARDIÁN DEL MOX";
     refs.transitionText.textContent =
@@ -2708,7 +2709,6 @@
     entrando = true;
     objetivo = null;
     teclas.clear();
-    direccionPad.clear();
     jugador.moviendo = false;
     refs.transitionTitle.textContent = "EMBOSCADA";
     refs.transitionText.textContent =
@@ -5405,16 +5405,16 @@
   function actualizarMovimiento(dt) {
     let dx = 0;
     let dy = 0;
-    if (teclas.has("w") || teclas.has("arrowup") || direccionPad.has("up")) {
+    if (teclas.has("w") || teclas.has("arrowup")) {
       dy -= 1;
     }
-    if (teclas.has("s") || teclas.has("arrowdown") || direccionPad.has("down")) {
+    if (teclas.has("s") || teclas.has("arrowdown")) {
       dy += 1;
     }
-    if (teclas.has("a") || teclas.has("arrowleft") || direccionPad.has("left")) {
+    if (teclas.has("a") || teclas.has("arrowleft")) {
       dx -= 1;
     }
-    if (teclas.has("d") || teclas.has("arrowright") || direccionPad.has("right")) {
+    if (teclas.has("d") || teclas.has("arrowright")) {
       dx += 1;
     }
 
@@ -5595,41 +5595,84 @@
     });
     window.addEventListener("blur", function () {
       teclas.clear();
-      direccionPad.clear();
+      punteroMapa = null;
+      arrastrandoMapa = false;
     });
 
-    refs.viewport.addEventListener("pointerdown", function (evento) {
-      if (
-        !corriendo ||
-        entrando ||
-        ayudaAbierta() ||
-        fichaPersonajeAbierta() ||
-        panelObjetoAbierto ||
-        llegadaTorbellino.activa
-      ) {
+    const puntoDelEvento = function (evento) {
+      const caja = refs.viewport.getBoundingClientRect();
+      const escalaX = refs.viewport.clientWidth / (caja.width || 1);
+      const escalaY = refs.viewport.clientHeight / (caja.height || 1);
+      return {
+        x: camara.x + (evento.clientX - caja.left) * escalaX,
+        y: camara.y + (evento.clientY - caja.top) * escalaY,
+      };
+    };
+
+    const puedeMoverConPuntero = function () {
+      return (
+        corriendo &&
+        !entrando &&
+        !ayudaAbierta() &&
+        !fichaPersonajeAbierta() &&
+        !panelObjetoAbierto &&
+        !llegadaTorbellino.activa
+      );
+    };
+
+    const soltarPuntero = function (evento) {
+      if (punteroMapa !== evento.pointerId) {
         return;
       }
-      if (evento.button !== 0) {
+      punteroMapa = null;
+      arrastrandoMapa = false;
+      if (refs.viewport.hasPointerCapture && refs.viewport.hasPointerCapture(evento.pointerId)) {
+        refs.viewport.releasePointerCapture(evento.pointerId);
+      }
+    };
+
+    refs.viewport.addEventListener("pointerdown", function (evento) {
+      if (!puedeMoverConPuntero() || evento.button !== 0) {
         return;
       }
       if (
         evento.target.closest(
-          ".map-node, .map-encounter-marker, .map-chest-marker, .map-prompt, .map-touch-controls, .map-minimap"
+          ".map-node, .map-encounter-marker, .map-chest-marker, .map-prompt, .map-minimap"
         )
       ) {
         return;
       }
       evento.preventDefault();
-      const caja = refs.viewport.getBoundingClientRect();
-      const escalaX = refs.viewport.clientWidth / (caja.width || 1);
-      const escalaY = refs.viewport.clientHeight / (caja.height || 1);
-      const x = camara.x + (evento.clientX - caja.left) * escalaX;
-      const y = camara.y + (evento.clientY - caja.top) * escalaY;
-      if (!interactuarEnPunto(x, y)) {
-        caminarHacia(x, y);
+      const punto = puntoDelEvento(evento);
+      punteroMapa = evento.pointerId;
+      puntoAperturaPanel = { x: evento.clientX, y: evento.clientY };
+      arrastrandoMapa = !interactuarEnPunto(punto.x, punto.y);
+      if (arrastrandoMapa) {
+        puntoAperturaPanel = null;
+        caminarHacia(punto.x, punto.y);
+      }
+      if (refs.viewport.setPointerCapture) {
+        refs.viewport.setPointerCapture(evento.pointerId);
       }
       refs.viewport.focus({ preventScroll: true });
     });
+
+    refs.viewport.addEventListener("pointermove", function (evento) {
+      if (!arrastrandoMapa || punteroMapa !== evento.pointerId) {
+        return;
+      }
+      if (!puedeMoverConPuntero() || (evento.pointerType === "mouse" && evento.buttons === 0)) {
+        soltarPuntero(evento);
+        return;
+      }
+      evento.preventDefault();
+      const punto = puntoDelEvento(evento);
+      caminarHacia(punto.x, punto.y);
+    });
+
+    refs.viewport.addEventListener("pointerup", soltarPuntero);
+    refs.viewport.addEventListener("pointercancel", soltarPuntero);
+    refs.viewport.addEventListener("lostpointercapture", soltarPuntero);
 
     refs.nodes.addEventListener("click", function (evento) {
       const boton = evento.target.closest(".map-node");
@@ -5662,7 +5705,15 @@
     }
     if (refs.objectPanel) {
       refs.objectPanel.addEventListener("click", function (evento) {
-        if (evento.target === refs.objectPanel) {
+        if (evento.target !== refs.objectPanel) {
+          return;
+        }
+        const reciente = performance.now() - aperturaPanelObjeto < 700;
+        const mismoPunto =
+          puntoAperturaPanel &&
+          Math.hypot(evento.clientX - puntoAperturaPanel.x, evento.clientY - puntoAperturaPanel.y) < 24;
+        puntoAperturaPanel = null;
+        if (!reciente || !mismoPunto) {
           cerrarPanelObjeto();
         }
       });
@@ -5734,36 +5785,6 @@
       interactuarCercano();
     });
 
-    if (refs.interact) {
-      refs.interact.addEventListener("click", function (evento) {
-        evento.preventDefault();
-        if (llegadaTorbellino.activa) {
-          return;
-        }
-        interactuarCercano();
-      });
-    }
-
-    refs.dpad.querySelectorAll("button[data-dir]").forEach(function (boton) {
-      const dir = boton.dataset.dir;
-      const soltar = function () {
-        direccionPad.delete(dir);
-        boton.classList.remove("is-pressed");
-      };
-      boton.addEventListener("pointerdown", function (evento) {
-        evento.preventDefault();
-        if (llegadaTorbellino.activa) {
-          return;
-        }
-        direccionPad.add(dir);
-        boton.classList.add("is-pressed");
-        objetivo = null;
-      });
-      boton.addEventListener("pointerup", soltar);
-      boton.addEventListener("pointerleave", soltar);
-      boton.addEventListener("pointercancel", soltar);
-    });
-
     window.addEventListener("resize", function () {
       if (!corriendo) {
         return;
@@ -5817,7 +5838,6 @@
     llegadaTorbellino.activa = true;
     llegadaTorbellino.inicio = performance.now();
     teclas.clear();
-    direccionPad.clear();
     jugador.moviendo = false;
     objetivo = null;
     promptEstado = "";
@@ -5863,7 +5883,6 @@
       refs.objectPanel.classList.add("is-hidden");
     }
     teclas.clear();
-    direccionPad.clear();
     refs.transition.classList.add("is-hidden");
     refs.prompt.classList.add("is-hidden");
     jugador.moviendo = false;
@@ -5893,7 +5912,6 @@
       animacion = null;
     }
     teclas.clear();
-    direccionPad.clear();
     if (refs.screen) {
       refs.screen.classList.add("is-hidden");
     }
@@ -6010,13 +6028,11 @@
     refs.promptTitle = $("map-prompt-title");
     refs.promptSub = $("map-prompt-sub");
     refs.promptEnter = $("btn-map-enter");
-    refs.interact = $("btn-map-interact");
     refs.transition = $("map-transition");
     refs.transitionTitle = $("map-transition-title");
     refs.transitionText = $("map-transition-text");
     refs.minimap = $("map-minimap-canvas");
     refs.minimapSector = $("map-minimap-sector");
-    refs.dpad = document.querySelector(".map-dpad");
     refs.characterModal = $("character-modal");
     refs.characterPortrait = $("character-portrait");
     refs.characterName = $("character-name");

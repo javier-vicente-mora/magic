@@ -2300,8 +2300,14 @@ kbd {
 }
 
 .es-tactil .topbar-button {
-  min-width: 88px;
-  min-height: 88px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+}
+
+.es-tactil .battlefield {
+  flex: 0 0 400px;
 }
 
 .es-tactil .reaction-card,
@@ -2327,7 +2333,15 @@ kbd {
   min-height: 84px;
 }
 
+.es-tactil .hero-sprite {
+  height: 104px;
+}
+
 @media (pointer: coarse) {
+  .battlefield {
+    flex: 0 0 400px;
+  }
+
   .action-panel {
     width: 356px;
     left: 12px;
@@ -2368,8 +2382,10 @@ kbd {
   }
 
   .topbar-button {
-    min-width: 88px;
-    min-height: 88px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
   }
 
   .reaction-card,
@@ -2387,4 +2403,5 @@ kbd {
   }
 
   .hero-card { min-height: 84px; }
+  .hero-sprite { height: 104px; }
 }

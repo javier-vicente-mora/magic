@@ -31,8 +31,7 @@
 .map-walls,
 .map-decor,
 .map-fog,
-.map-routes,
-.map-dpad {
+.map-routes {
   display: none !important;
 }
 
@@ -280,17 +279,4 @@
   }
 }
 
-.es-tactil .map-dpad,
-.es-tactil .map-touch-interact {
-  display: grid !important;
-}
-
-.es-tactil .map-touch-interact {
-  display: block !important;
-}
-
-@media (pointer: coarse) {
-  .map-dpad { display: grid !important; }
-  .map-touch-interact { display: block !important; }
-}
 

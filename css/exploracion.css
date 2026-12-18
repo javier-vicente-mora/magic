@@ -977,51 +977,6 @@
   color: rgba(255, 210, 199, 0.7);
 }
 
-/* ------------------------------ D-PAD ------------------------------ */
-
-.map-dpad {
-  position: absolute;
-  left: 16px;
-  bottom: 16px;
-  z-index: 22;
-  display: grid;
-  grid-template-areas:
-    ". up ."
-    "left down right";
-  gap: 4px;
-  opacity: 0.6;
-  transition: opacity 160ms ease;
-}
-
-.map-dpad:hover {
-  opacity: 1;
-}
-
-.map-dpad button {
-  width: 31px;
-  height: 31px;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-ui);
-  font-size: 7px;
-  color: rgba(246, 220, 145, 0.7);
-  background: rgba(7, 8, 13, 0.78);
-  border: 1px solid rgba(215, 173, 85, 0.3);
-  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.4);
-  touch-action: none;
-}
-
-.map-dpad button[data-dir="up"] { grid-area: up; }
-.map-dpad button[data-dir="left"] { grid-area: left; }
-.map-dpad button[data-dir="down"] { grid-area: down; }
-.map-dpad button[data-dir="right"] { grid-area: right; }
-
-.map-dpad button:hover,
-.map-dpad button.is-pressed {
-  color: #1b1205;
-  background: var(--gold-bright);
-  border-color: #fff0bf;
-}
 
 /* ------------------------------ BARRA DEL EQUIPO ------------------------------ */
 
@@ -2159,54 +2114,6 @@
   overscroll-behavior: none;
 }
 
-.map-touch-controls {
-  display: none;
-}
-
-.map-touch-interact {
-  display: none;
-  min-width: 184px;
-  min-height: 92px;
-  padding: 8px 14px;
-  align-self: flex-end;
-  font-family: var(--font-ui);
-  font-size: 14px;
-  letter-spacing: 0.16em;
-  color: var(--gold-bright);
-  background: rgba(8, 10, 17, 0.92);
-  border: 1px solid rgba(215, 173, 85, 0.48);
-  box-shadow: inset 0 0 14px rgba(215, 173, 85, 0.08), 0 8px 18px rgba(0, 0, 0, 0.45);
-  touch-action: manipulation;
-}
-
-.es-tactil .map-touch-controls {
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  z-index: 23;
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-}
-
-.es-tactil .map-dpad {
-  position: static;
-  gap: 6px;
-  opacity: 1;
-}
-
-.es-tactil .map-dpad button {
-  width: 92px;
-  height: 92px;
-  font-size: 22px;
-  background: rgba(8, 10, 17, 0.92);
-  border-color: rgba(215, 173, 85, 0.55);
-}
-
-.es-tactil .map-touch-interact {
-  display: block;
-}
-
 .es-tactil .map-prompt {
   width: min(610px, calc(100% - 28px));
   gap: 18px;
@@ -2242,32 +2149,6 @@
 
 @media (pointer: coarse) {
   .map-viewport { touch-action: none; overscroll-behavior: none; }
-
-  .map-touch-controls {
-    position: absolute;
-    left: 14px;
-    bottom: 14px;
-    z-index: 23;
-    display: flex;
-    align-items: flex-end;
-    gap: 10px;
-  }
-
-  .map-dpad {
-    position: static;
-    gap: 6px;
-    opacity: 1;
-  }
-
-  .map-dpad button {
-    width: 72px;
-    height: 72px;
-    font-size: 18px;
-    background: rgba(8, 10, 17, 0.92);
-    border-color: rgba(215, 173, 85, 0.55);
-  }
-
-  .map-touch-interact { display: block; }
 
   .map-prompt {
     width: min(610px, calc(100% - 28px));
