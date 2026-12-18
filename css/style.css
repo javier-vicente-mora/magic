@@ -32,6 +32,7 @@
 
   --game-scale: 1;
   --stage-ancho: 1024px;
+  --stage-alto: 768px;
   --vv-ancho: 100vw;
   --vv-alto: 100vh;
 }
@@ -134,7 +135,7 @@ svg {
   left: 50%;
   top: 50%;
   width: var(--stage-ancho);
-  height: 768px;
+  height: var(--stage-alto);
   flex: 0 0 auto;
   overflow: hidden;
   transform: translate(-50%, -50%) scale(var(--game-scale));

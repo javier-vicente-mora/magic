@@ -58,14 +58,17 @@
       : esTactil
         ? Math.max(anchoPantalla, altoPantalla)
         : window.innerHeight;
-    const escala = Math.min(ancho / 1024, alto / 768);
-    const anchoLogico = Math.max(1024, Math.round(ancho / escala));
+    const vertical = esTactil && !horizontal;
+    const escala = vertical ? ancho / 1024 : Math.min(ancho / 1024, alto / 768);
+    const anchoLogico = vertical ? 1024 : Math.max(1024, Math.round(ancho / escala));
+    const altoLogico = vertical ? Math.max(768, Math.round(alto / escala)) : 768;
     document.documentElement.style.setProperty("--game-scale", String(escala));
     document.documentElement.style.setProperty("--stage-ancho", `${anchoLogico}px`);
+    document.documentElement.style.setProperty("--stage-alto", `${altoLogico}px`);
     document.documentElement.style.setProperty("--vv-ancho", `${ancho}px`);
     document.documentElement.style.setProperty("--vv-alto", `${alto}px`);
     document.documentElement.classList.toggle("es-tactil", esTactil);
-    document.documentElement.classList.toggle("es-vertical", alto > ancho);
+    document.documentElement.classList.toggle("es-vertical", vertical || (!esTactil && alto > ancho));
   }
 
   /* ------------------------------------------------------------------ */
