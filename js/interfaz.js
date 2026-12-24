@@ -133,7 +133,7 @@
       '<span class="hero-buffs"></span>' +
       '<div class="hero-meta">' +
       '<h3 class="hero-name">' + esc(heroe.nombre) + "</h3>" +
-      '<p class="hero-class">' + esc(heroe.clase) + " · NV " + heroe.nivel + "</p>" +
+      '<p class="hero-class"></p>' +
       "</div>" +
       '<div class="hero-bars">' +
       '<div class="stat-row is-hp">' +
@@ -158,10 +158,12 @@
   }
 
   function plantillaEnemigo(enemigo) {
+    const esJefeFinal = Boolean(enemigo.esJefe) || enemigo.rareza === "jefe";
+    const ancho = esJefeFinal ? enemigo.ancho : Math.round(enemigo.ancho * 1.25 * 1.05);
     return (
-      '<article class="enemy-unit" data-uid="' + esc(enemigo.uid) + '" role="button" tabindex="0"' +
+      '<article class="enemy-unit' + (esJefeFinal ? " is-boss" : "") + '" data-uid="' + esc(enemigo.uid) + '" role="button" tabindex="0"' +
       ' style="left:' + enemigo.posicion.x + "%;bottom:" + enemigo.posicion.bottom +
-      "px;--enemy-width:" + enemigo.ancho + 'px">' +
+      "px;--enemy-width:" + ancho + 'px">' +
       '<div class="enemy-sprite-box">' +
       spriteEnemigoHTML(enemigo) +
       '<span class="enemy-reticle"></span>' +
@@ -439,7 +441,7 @@
     } else if (habilidad.tipo === "resurreccion") {
       texto = Math.round(habilidad.poder * 100) + "% PV";
     } else if (habilidad.tipo === "contrahechizo") {
-      texto = "PREPARAR";
+      texto = Juego.Combate.obtenerEstado().contrahechizoUsado ? "USADO" : "PREPARAR";
     } else if (habilidad.tipo === "invocacion") {
       texto = "INVOCAR";
     }

@@ -40,6 +40,7 @@
       ultimoMensaje: null,
       resultado: null,
       reaccionManualUsada: false,
+      contrahechizoUsado: false,
       estadisticas: {
         danioInfligido: 0,
         danioRecibido: 0,
@@ -519,6 +520,9 @@
         ok: false,
         motivo: "Maná insuficiente: necesitas " + habilidad.costo + " PM.",
       };
+    }
+    if (habilidad.tipo === "contrahechizo" && estado.contrahechizoUsado) {
+      return { ok: false, motivo: "El contrahechizo solo puede usarse una vez por combate." };
     }
     if (habilidad.tipo === "contrahechizo" && heroe.contrahechizoPreparado) {
       return { ok: false, motivo: "Ya hay un contrahechizo preparado." };
@@ -1390,6 +1394,7 @@
       await esperar(700);
     } else if (habilidad.tipo === "contrahechizo") {
       heroe.contrahechizoPreparado = true;
+      estado.contrahechizoUsado = true;
       emitir("fx", {
         tipo: "preparacion",
         origenUid: heroe.uid,
@@ -1668,7 +1673,11 @@
       return true;
     }
 
-    if (estado.reaccionManualUsada || typeof manejadorReaccion !== "function") {
+    if (
+      estado.contrahechizoUsado ||
+      estado.reaccionManualUsada ||
+      typeof manejadorReaccion !== "function"
+    ) {
       return false;
     }
 
@@ -1705,6 +1714,7 @@
   }
 
   function resolverContrahechizo(counter, enemigo, hechizo) {
+    estado.contrahechizoUsado = true;
     estado.estadisticas.contrahechizos += 1;
     registrar(
       "¡" + counter.nombre + " anula " + hechizo.nombre + " de " + enemigo.nombre + "!",

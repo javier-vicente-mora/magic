@@ -33,6 +33,15 @@
       { src: "img/mazmorra/objetos/columna_2.png", maxW: 46, maxH: 96, base: 6 },
       { src: "img/mazmorra/objetos/columna_3.png", maxW: 46, maxH: 96, base: 6 },
     ],
+    arbol_1: [
+      { src: "img/mazmorra/objetos/arbol_1.png", bbox: [21, 1, 812, 977], maxW: 82, maxH: 110, base: 6, sinSombra: true },
+    ],
+    arbol_2: [
+      { src: "img/mazmorra/objetos/arbol_2.png", bbox: [26, 103, 812, 952], maxW: 82, maxH: 110, base: 6, sinSombra: true },
+    ],
+    arbol_3: [
+      { src: "img/mazmorra/objetos/arbol_3.png", bbox: [24, 47, 816, 1060], maxW: 82, maxH: 110, base: 6, sinSombra: true },
+    ],
     estatua: [
       { src: "img/mazmorra/objetos/estatua_1.png", maxW: 48, maxH: 88, base: 6 },
       { src: "img/mazmorra/objetos/estatua_2.png", maxW: 50, maxH: 90, base: 6 },
@@ -204,9 +213,23 @@
   };
 
   const REGIONES_TEXTURA = ["hub", "verde", "blanco", "azul", "rojo", "negro"];
-  const imagenesTextura = { suelo: {}, pared: {} };
-  const imagenesArte = {};
-  const imagenesMuro = {};
+const imagenesTextura = { suelo: {}, pared: {} };
+const imagenesArte = {};
+const imagenesMuro = {};
+
+function imagenMox(src) {
+  if (!src) {
+    return null;
+  }
+  if (imagenesArte[src]) {
+    return imagenesArte[src];
+  }
+  const imagen = new Image();
+  imagen.decoding = "async";
+  imagen.src = src;
+  imagenesArte[src] = imagen;
+  return imagen;
+}
   const cacheParedes = new Map();
   const TIPOS_MURO = [
     "centro",
@@ -259,6 +282,14 @@
       imagen.src = src;
       imagenesArte[src] = imagen;
     });
+    if (Juego.Exploracion && typeof Juego.Exploracion.obtenerEstado === "function") {
+      const estado = Juego.Exploracion.obtenerEstado();
+      (estado.nodos || []).forEach(function (nivel) {
+        if (nivel && nivel.mox && nivel.mox.sprite) {
+          imagenMox(nivel.mox.sprite);
+        }
+      });
+    }
     REGIONES_TEXTURA.forEach(function (region) {
       const cache = region === "negro" ? "?v=20261213-1" : "";
       ["suelo", "pared"].forEach(function (capa) {
@@ -957,6 +988,20 @@
     actualizarMarcadorEncuentro(encuentro);
   }
 
+  function personajeMasCercano(centro) {
+    let punto = jugador;
+    let mejor = distancia(centro, jugador);
+    for (let i = 0; i < seguidores.length; i += 1) {
+      const candidato = puntoEnSendero(SEPARACION_SEGUIDOR * (i + 1));
+      const d = distancia(centro, candidato);
+      if (d < mejor) {
+        punto = candidato;
+        mejor = d;
+      }
+    }
+    return { punto: punto, distancia: mejor };
+  }
+
   function actualizarCazadores(dt) {
     if (!mundo || entrando || !encuentros.length) {
       return;
@@ -971,7 +1016,8 @@
         x: (encuentro.casaX + 0.5) * CELDA,
         y: (encuentro.casaY + 0.5) * CELDA,
       };
-      const dJugador = distancia(centro, jugador);
+      const masCercano = personajeMasCercano(centro);
+      const dJugador = masCercano.distancia;
       const dCasa = distancia(centro, casa);
 
       if (!encuentro.caza) {
@@ -993,8 +1039,8 @@
         return;
       }
 
-      const dx = jugador.x - centro.x;
-      const dy = jugador.y - centro.y;
+      const dx = masCercano.punto.x - centro.x;
+      const dy = masCercano.punto.y - centro.y;
       orientarCazador(encuentro, dx, dy);
       moverCazador(encuentro, dx, dy, encuentro.velocidadCaza * dt);
     }
@@ -1754,7 +1800,7 @@
   ];
   const PROPS_ESPECIALES = ["altar", "cristal", "fuente_agua", "arcon", "sarcofago"];
   const PROPS_LORE = [
-    "columna", "estatua", "gargola", "fuente_fuego", "espejo", "estandarte",
+    "columna", "arbol_1", "arbol_2", "arbol_3", "estatua", "gargola", "fuente_fuego", "espejo", "estandarte",
     "trono", "horno", "yunque", "silla", "banco", "escombros", "grieta", "pedestal",
   ];
   const NOMBRES_PROPS = {
@@ -1785,6 +1831,9 @@
     pedestal: "Pedestal antiguo",
     fuente_agua: "Fuente de agua",
     columna: "Columna antigua",
+    arbol_1: "Árbol anciano",
+    arbol_2: "Árbol retorcido",
+    arbol_3: "Árbol de musgo",
     estatua: "Estatua velada",
     gargola: "Gárgola",
     fuente_fuego: "Fuente de fuego",
@@ -2288,7 +2337,7 @@
       return;
     }
     const cercano = interactuableCercano();
-    if (!cercano || cercano.tipo === "prop") {
+    if (!cercano || cercano.tipo === "prop" || cercano.tipo === "encuentro") {
       if (promptEstado !== "lejos") {
         promptEstado = "lejos";
         nodoCercanoId = null;
@@ -2321,13 +2370,9 @@
         ? item.regionNombre.toUpperCase()
         : cercano.tipo === "cofre"
           ? item.regionNombre.toUpperCase()
-          : cercano.tipo === "prop"
-            ? nombreRegionMapa(item.regionId).toUpperCase()
             : cercano.tipo === "puerta"
               ? (region ? region.nombre.toUpperCase() : "PUERTA ANTIGUA")
-              : region
-                ? region.nombre.toUpperCase()
-                : "EMBOSCADA";
+              : (region ? region.nombre.toUpperCase() : "MAZMORRA");
 
     if (promptEstado === clave) {
       return;
@@ -2450,25 +2495,6 @@
       }
       return;
     }
-
-    const premios = ["+" + item.recompensa.experiencia + " XP"];
-    const botin = (typeof Juego.Exploracion.botinCombate === "function")
-      ? Juego.Exploracion.botinCombate(item.enemigos)
-      : [];
-    const pociones = botin.reduce(function (total, entrada) {
-      return total + (Number(entrada.cantidad) || 0);
-    }, 0);
-    if (pociones > 0) {
-      premios.push("+" + pociones + " POCIONES");
-    }
-    refs.promptKicker.textContent = "EMBOSCADA";
-    refs.promptTitle.textContent = item.nombre;
-    refs.promptSub.textContent =
-      item.enemigos.length + " CRIATURAS · " + premios.join(" · ");
-    refs.promptEnter.textContent = "COMBATIR · E";
-    refs.promptEnter.disabled = false;
-    refs.promptEnter.classList.remove("is-quiet");
-    refs.promptEnter.classList.add("is-gold");
   }
 
   function refrescarEstado() {
@@ -3418,7 +3444,7 @@
     const apagado = prop.encendido === false;
 
     const huella = (Juego.Mazmorra.HUELLAS_PROPS || {})[prop.tipo];
-    if (huella && !arte.plano && !prop.muro && !(opciones && opciones.sinSombra)) {
+    if (huella && !arte.plano && !arte.sinSombra && !prop.muro && !(opciones && opciones.sinSombra)) {
       c.save();
       c.fillStyle = "rgba(0,0,0,0.32)";
       c.beginPath();
@@ -3526,54 +3552,53 @@
     const total = Math.max(1, moxes.length || 5);
     const completo = colocados.length >= total;
     const pulso = 0.5 + 0.5 * Math.sin(tiempo * 0.0022);
-    const radio = 24;
     const centroY = sy - 9;
-    const offsets = [-43, -21.5, 0, 21.5, 43];
+    const offsets = [-48, -24, 0, 24, 48];
     const arcos = [-3, -8, -10, -8, -3];
     const coloresReserva = ["#6dcf78", "#d6d2c4", "#5aa7e8", "#e05b55", "#3b3b46"];
 
-    dibujarSombra(sx, sy + 22, 66, 18);
+    dibujarSombra(sx, sy + 22, 74, 20);
 
     ctx.save();
     ctx.fillStyle = "#2a2620";
     ctx.beginPath();
-    ctx.ellipse(sx, sy + 13, 60, 23, 0, 0, DOS_PI);
+    ctx.ellipse(sx, sy + 13, 68, 24, 0, 0, DOS_PI);
     ctx.fill();
     ctx.fillStyle = "#4a4032";
     ctx.beginPath();
-    ctx.ellipse(sx, sy + 9, 56, 20, 0, 0, DOS_PI);
+    ctx.ellipse(sx, sy + 9, 64, 21, 0, 0, DOS_PI);
     ctx.fill();
     ctx.fillStyle = "#62523b";
     ctx.beginPath();
-    ctx.ellipse(sx, sy + 5, 50, 17, 0, 0, DOS_PI);
+    ctx.ellipse(sx, sy + 5, 58, 18, 0, 0, DOS_PI);
     ctx.fill();
 
-    const losa = ctx.createRadialGradient(sx, sy - 6, 4, sx, sy - 4, 62);
+    const losa = ctx.createRadialGradient(sx, sy - 6, 4, sx, sy - 4, 70);
     losa.addColorStop(0, "#7a684c");
     losa.addColorStop(0.55, "#5b4b36");
     losa.addColorStop(1, "#302a22");
     ctx.fillStyle = losa;
     ctx.beginPath();
-    ctx.ellipse(sx, sy - 4, 47, 19, 0, 0, DOS_PI);
+    ctx.ellipse(sx, sy - 4, 54, 20, 0, 0, DOS_PI);
     ctx.fill();
 
     ctx.strokeStyle = "rgba(226,192,122,0.55)";
     ctx.lineWidth = 1.4;
     ctx.beginPath();
-    ctx.ellipse(sx, sy - 4, 40, 15, 0, 0, DOS_PI);
+    ctx.ellipse(sx, sy - 4, 47, 16, 0, 0, DOS_PI);
     ctx.stroke();
     ctx.strokeStyle = "rgba(28,22,16,0.7)";
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.ellipse(sx, sy - 4, 32, 11, 0, 0, DOS_PI);
+    ctx.ellipse(sx, sy - 4, 38, 12, 0, 0, DOS_PI);
     ctx.stroke();
 
-    const brillo = ctx.createRadialGradient(sx, centroY, 2, sx, centroY, 66);
+    const brillo = ctx.createRadialGradient(sx, centroY, 2, sx, centroY, 76);
     brillo.addColorStop(0, "rgba(244,214,144," + (completo ? 0.24 : 0.08 + pulso * 0.08) + ")");
     brillo.addColorStop(1, "rgba(244,214,144,0)");
     ctx.fillStyle = brillo;
     ctx.beginPath();
-    ctx.arc(sx, centroY, 66, 0, DOS_PI);
+    ctx.arc(sx, centroY, 76, 0, DOS_PI);
     ctx.fill();
 
     ctx.strokeStyle = "rgba(226,192,122," + (0.22 + pulso * 0.12) + ")";
@@ -3603,20 +3628,31 @@
       const colocado = mox && colocados.indexOf(mox.id) !== -1;
       const px = sx + offsets[i];
       const py = centroY + arcos[i];
+      const imagen = mox && mox.sprite ? imagenMox(mox.sprite) : null;
+      const listo = imagen && imagen.complete && imagen.naturalWidth > 0;
+      const anchoMox = 24;
+      const altoMox = 20;
 
       ctx.beginPath();
-      ctx.ellipse(px, py, 8.5, 6.2, 0, 0, DOS_PI);
+      ctx.ellipse(px, py, 10, 7.4, 0, 0, DOS_PI);
       ctx.fillStyle = "#211d18";
       ctx.fill();
-      ctx.strokeStyle = colocado ? hexRgba(color, 0.85) : "rgba(226,192,122,0.34)";
+      ctx.strokeStyle = colocado ? hexRgba(color, 0.9) : "rgba(226,192,122,0.34)";
       ctx.lineWidth = colocado ? 1.8 : 1.1;
       ctx.stroke();
 
       if (!colocado) {
         ctx.fillStyle = "rgba(0,0,0,0.42)";
         ctx.beginPath();
-        ctx.ellipse(px, py - 0.8, 6.4, 4.3, 0, 0, DOS_PI);
+        ctx.ellipse(px, py - 0.8, 7.5, 5, 0, 0, DOS_PI);
         ctx.fill();
+        if (listo) {
+          ctx.save();
+          ctx.globalAlpha = 0.24 + pulso * 0.06;
+          ctx.filter = "grayscale(1) brightness(0.35)";
+          ctx.drawImage(imagen, px - anchoMox / 2, py - altoMox - 2, anchoMox, altoMox);
+          ctx.restore();
+        }
         if (mox) {
           ctx.fillStyle = hexRgba(color, 0.16 + pulso * 0.08);
           ctx.beginPath();
@@ -3626,22 +3662,31 @@
         continue;
       }
 
-      const aura = ctx.createRadialGradient(px, py - 4, 1, px, py - 4, 24);
-      aura.addColorStop(0, hexRgba(color, 0.55));
-      aura.addColorStop(0.45, hexRgba(color, 0.2));
+      const aura = ctx.createRadialGradient(px, py - 6, 1, px, py - 6, 26);
+      aura.addColorStop(0, hexRgba(color, 0.58));
+      aura.addColorStop(0.45, hexRgba(color, 0.22));
       aura.addColorStop(1, hexRgba(color, 0));
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
       ctx.fillStyle = aura;
       ctx.beginPath();
-      ctx.arc(px, py - 4, 24, 0, DOS_PI);
+      ctx.arc(px, py - 6, 26, 0, DOS_PI);
       ctx.fill();
       ctx.restore();
 
       ctx.fillStyle = "#17130f";
       ctx.beginPath();
-      ctx.ellipse(px, py + 1.5, 7, 3, 0, 0, DOS_PI);
+      ctx.ellipse(px, py + 1.5, 8, 3, 0, 0, DOS_PI);
       ctx.fill();
+
+      if (listo) {
+        ctx.save();
+        ctx.shadowColor = hexRgba(color, 0.7);
+        ctx.shadowBlur = 8;
+        ctx.drawImage(imagen, px - anchoMox / 2, py - altoMox - 2, anchoMox, altoMox);
+        ctx.restore();
+        continue;
+      }
 
       ctx.fillStyle = color;
       ctx.beginPath();
@@ -3670,13 +3715,13 @@
       ctx.strokeStyle = "rgba(255,230,166," + (0.42 + pulso * 0.24) + ")";
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.ellipse(sx, sy - 4, 40 + pulso * 2, 15 + pulso, 0, 0, DOS_PI);
+      ctx.ellipse(sx, sy - 4, 47 + pulso * 2, 16 + pulso, 0, 0, DOS_PI);
       ctx.stroke();
       ctx.restore();
     }
 
     ctx.fillStyle = "rgba(226,192,122,0.48)";
-    ctx.fillRect(sx - 23, sy + 15, 46, 2);
+    ctx.fillRect(sx - 26, sy + 15, 52, 2);
     ctx.restore();
   }
 

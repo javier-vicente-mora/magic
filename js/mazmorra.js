@@ -330,6 +330,9 @@
   // Se centran en el punto del prop y bloquean el paso de héroes y enemigos.
   const HUELLAS_PROPS = {
     columna: { hw: 17, hh: 11 },
+    arbol_1: { hw: 24, hh: 12 },
+    arbol_2: { hw: 26, hh: 13 },
+    arbol_3: { hw: 26, hh: 13 },
     estatua: { hw: 19, hh: 12 },
     gargola: { hw: 19, hh: 12 },
     brasero: { hw: 18, hh: 12 },
@@ -734,6 +737,14 @@
         { x: sala.x + ancho - 4, y: sala.y + alto - 4 },
       ]);
     }
+    function marcoArboles() {
+      if (ancho < 14 || alto < 10) return;
+      const tiposArbol = ["arbol_1", "arbol_2", "arbol_3"];
+      P(tiposArbol[variante % 3], sala.x + 3, sala.y + 3);
+      P(tiposArbol[(variante + 1) % 3], sala.x + ancho - 4, sala.y + 3);
+      P(tiposArbol[(variante + 2) % 3], sala.x + 3, sala.y + alto - 4);
+      P(tiposArbol[variante % 3], sala.x + ancho - 4, sala.y + alto - 4);
+    }
     function lucesEsquinas(tipo) {
       grupo(tipo, [
         { x: sala.x + 2, y: sala.y + 2 },
@@ -743,7 +754,8 @@
       ]);
     }
 
-    marcoColumnas();
+    if (region.id === "verde") marcoArboles();
+    else marcoColumnas();
 
     if (tema === "sala_trono" || tema === "camara_jefe") {
       colocarAlfombraSala(resultado, sala, region, { maxW: Math.min(ancho - 4, 14), maxH: Math.min(alto - 5, 8), cx: centroX, cy: centroY + 1 });
@@ -1117,6 +1129,7 @@
     resultado.props.push({ tipo: "estatua", x: 92, y: 74, regionId: "hub" });
     resultado.props.push({ tipo: "brasero", x: 79, y: 67, regionId: "hub" });
     resultado.props.push({ tipo: "brasero", x: 93, y: 67, regionId: "hub" });
+
     [
       { regionId: "verde", x: 39, y: 56 },
       { regionId: "verde", x: 41, y: 56 },

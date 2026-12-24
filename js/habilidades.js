@@ -59,7 +59,7 @@
       objetivo: "yo",
       elemento: "arcano",
       icono: "shield",
-      descripcion: "Ancestral Recall prepara una negación. Anula el próximo hechizo enemigo; solo una vez por turno rival.",
+      descripcion: "Ancestral Recall prepara una negación. Anula el próximo hechizo enemigo; solo una vez por combate.",
     },
     "recuerdo-ancestral": {
       id: "recuerdo-ancestral",

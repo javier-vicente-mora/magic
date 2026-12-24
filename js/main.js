@@ -42,8 +42,8 @@
   function ajustarEscala() {
     const esTactil =
       window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
-    const anchoPantalla = screen.width || window.innerWidth;
-    const altoPantalla = screen.height || window.innerHeight;
+    const anchoPantalla = window.innerWidth;
+    const altoPantalla = window.innerHeight;
     const horizontal =
       (screen.orientation && screen.orientation.type.indexOf("landscape") === 0) ||
       Math.abs(window.orientation || 0) === 90 ||
@@ -841,11 +841,6 @@
       prologo.addEventListener("click", function (evento) {
         if (evento.target === prologo) cerrarPrologo();
       });
-    }
-
-    const ayudaBattle = $("btn-help-battle");
-    if (ayudaBattle) {
-      ayudaBattle.addEventListener("click", abrirAyuda);
     }
 
     const ayudaMapa = $("btn-help-map");

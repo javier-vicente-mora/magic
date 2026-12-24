@@ -3,6 +3,14 @@
    Base compartida, tipografía, escenario escalable y componentes comunes.
    ========================================================================== */
 
+@font-face {
+  font-family: "Enchanted Land";
+  src: url("../tipografia/Enchanted Land.otf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg-deep: #05050a;
   --bg-night: #080912;
@@ -26,7 +34,7 @@
   --green: #8ade82;
   --bone: #e5d9bd;
 
-  --font-display: "Cinzel", "Palatino Linotype", "Book Antiqua", serif;
+  --font-display: "Enchanted Land", "Cinzel", "Palatino Linotype", "Book Antiqua", serif;
   --font-ui: "Press Start 2P", "Consolas", "Courier New", monospace;
   --font-body: "VT323", "Consolas", "Courier New", monospace;
 

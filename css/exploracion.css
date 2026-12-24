@@ -10,7 +10,26 @@
 }
 
 .map-topbar {
-  flex: 0 0 46px;
+  --map-topbar-h: 30px;
+  flex: 0 0 var(--map-topbar-h);
+}
+
+.map-topbar .topbar-button {
+  width: var(--map-topbar-h);
+  min-width: var(--map-topbar-h);
+  height: var(--map-topbar-h);
+  min-height: var(--map-topbar-h);
+  aspect-ratio: 1 / 1;
+  padding: 0;
+}
+
+.map-topbar .topbar-button svg {
+  width: 12px;
+  height: 12px;
+}
+
+.map-topbar .map-back {
+  flex: 0 0 var(--map-topbar-h);
 }
 
 .map-topbar .topbar-actions {
@@ -38,17 +57,17 @@
 .map-actions {
   position: absolute;
   z-index: 25;
-  top: 9px;
+  top: 2px;
   right: 16px;
 }
 
 .map-actions-menu {
   position: absolute;
-  top: 33px;
+  top: 30px;
   right: 0;
   display: flex;
   flex-direction: column;
-  min-width: 142px;
+  min-width: 128px;
   padding: 4px;
   background:
     linear-gradient(180deg, rgba(16, 18, 28, 0.99), rgba(6, 7, 12, 1)),
@@ -58,10 +77,10 @@
 }
 
 .map-actions-menu button {
-  height: 30px;
-  padding: 0 10px;
+  height: 26px;
+  padding: 0 8px;
   font-family: var(--font-ui);
-  font-size: 6px;
+  font-size: 5.5px;
   letter-spacing: 1.4px;
   text-align: left;
   color: rgba(229, 217, 189, 0.78);
@@ -1593,6 +1612,14 @@
   flex: 0 0 auto;
 }
 
+.hud-coin-icon {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.75));
+  flex: 0 0 auto;
+}
+
 /* ------------------------------ EQUIPO CLICABLE ------------------------------ */
 
 .map-hero {
@@ -1673,10 +1700,10 @@
 
 .character-card {
   position: relative;
-  width: min(680px, 100%);
+  width: min(760px, 100%);
   max-height: calc(100% - 12px);
   overflow: auto;
-  padding: 20px;
+  padding: 22px;
   background:
     linear-gradient(180deg, rgba(20, 21, 32, 0.98), rgba(7, 8, 14, 0.99));
   border: 1px solid rgba(215, 173, 85, 0.42);
@@ -1737,7 +1764,7 @@
 .character-sub {
   margin: 0 0 10px;
   font-family: var(--font-ui);
-  font-size: 7px;
+  font-size: 8px;
   letter-spacing: 1.4px;
   color: rgba(203, 189, 164, 0.6);
   text-transform: uppercase;
@@ -1775,7 +1802,7 @@
 .character-vitals {
   margin: 8px 0 0;
   font-family: var(--font-ui);
-  font-size: 6px;
+  font-size: 7px;
   letter-spacing: 0.8px;
   color: rgba(203, 189, 164, 0.66);
 }
@@ -1783,14 +1810,14 @@
 .character-body {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
+  gap: 22px;
   margin-top: 14px;
 }
 
 .character-section h3 {
   margin: 0 0 8px;
   font-family: var(--font-ui);
-  font-size: 7px;
+  font-size: 8px;
   letter-spacing: 1.6px;
   color: rgba(246, 220, 145, 0.8);
 }
@@ -1799,14 +1826,14 @@
 .character-items {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .character-spell {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 8px;
+  gap: 10px;
+  padding: 9px 10px;
   background: linear-gradient(180deg, rgba(26, 28, 42, 0.7), rgba(10, 11, 18, 0.85));
   border: 1px solid rgba(215, 173, 85, 0.14);
 }
@@ -1820,8 +1847,8 @@
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   color: var(--gold);
   background: rgba(0, 0, 0, 0.4);
   border: 1px solid rgba(215, 173, 85, 0.2);
@@ -1829,13 +1856,13 @@
 
 .character-spell-icon svg,
 .character-item-icon svg {
-  width: 13px;
-  height: 13px;
+  width: 15px;
+  height: 15px;
 }
 
 .character-item-image {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   object-fit: contain;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.75));
 }
@@ -1849,7 +1876,7 @@
 .character-item-copy b {
   display: block;
   font-family: var(--font-display);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.4px;
   color: #e9ddc5;
@@ -1858,20 +1885,20 @@
 .character-spell-copy small,
 .character-item-copy small {
   display: block;
-  margin-top: 1px;
-  overflow: hidden;
+  margin-top: 3px;
   font-family: var(--font-ui);
-  font-size: 5px;
-  letter-spacing: 0.5px;
-  color: rgba(203, 189, 164, 0.5);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: 7px;
+  line-height: 1.4;
+  letter-spacing: 0.3px;
+  color: rgba(203, 189, 164, 0.68);
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 .character-spell-meta {
   flex: 0 0 auto;
   font-family: var(--font-ui);
-  font-size: 5px;
+  font-size: 7px;
   letter-spacing: 0.6px;
   color: rgba(94, 188, 255, 0.85);
 }
@@ -1897,9 +1924,9 @@
   flex: 1;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
-  padding: 7px 8px;
+  padding: 9px 10px;
   font: inherit;
   color: inherit;
   text-align: left;
@@ -1922,16 +1949,16 @@
 .character-item-count {
   flex: 0 0 auto;
   font-family: var(--font-ui);
-  font-size: 7px;
+  font-size: 8px;
   color: var(--item-color);
 }
 
 .character-item-use {
   flex: 0 0 auto;
-  width: 62px;
+  width: 72px;
   padding: 0 6px;
   font-family: var(--font-ui);
-  font-size: 5px;
+  font-size: 6px;
   letter-spacing: 0.6px;
   color: #e9ddc5;
   cursor: pointer;
@@ -1954,7 +1981,7 @@
 .character-transfer-head {
   margin: 14px 0 6px;
   font-family: var(--font-ui);
-  font-size: 6px;
+  font-size: 7px;
   letter-spacing: 1.2px;
   color: rgba(203, 189, 164, 0.6);
 }
@@ -1969,9 +1996,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 9px 5px 6px;
+  padding: 6px 10px 6px 7px;
   font-family: var(--font-ui);
-  font-size: 6px;
+  font-size: 7px;
   letter-spacing: 0.5px;
   color: #e9ddc5;
   cursor: pointer;
@@ -1996,7 +2023,7 @@
   margin: 0;
   padding: 10px;
   font-family: var(--font-ui);
-  font-size: 6px;
+  font-size: 7px;
   letter-spacing: 0.6px;
   color: rgba(203, 189, 164, 0.44);
   background: rgba(0, 0, 0, 0.24);
@@ -2182,4 +2209,26 @@
     min-width: 200px;
     min-height: 88px;
   }
+}
+
+.map-screen .map-topbar .topbar-button,
+html.es-tactil .map-screen .map-topbar .topbar-button,
+html.es-tactil.es-vertical .map-screen .map-topbar .topbar-button {
+  width: var(--map-topbar-h);
+  min-width: var(--map-topbar-h);
+  height: var(--map-topbar-h);
+  min-height: var(--map-topbar-h);
+  aspect-ratio: 1 / 1;
+  padding: 0;
+}
+
+.map-screen .map-topbar .topbar-button svg {
+  width: 12px;
+  height: 12px;
+}
+
+.map-screen .map-topbar .map-actions,
+html.es-tactil .map-screen .map-topbar .map-actions,
+html.es-tactil.es-vertical .map-screen .map-topbar .map-actions {
+  top: 0;
 }

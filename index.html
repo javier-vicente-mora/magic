@@ -10,12 +10,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261218-7">
-  <link rel="stylesheet" href="css/menu.css?v=20261215-3">
-  <link rel="stylesheet" href="css/batalla.css?v=20261218-1">
-  <link rel="stylesheet" href="css/exploracion.css?v=20261218-1">
-  <link rel="stylesheet" href="css/mazmorra.css?v=20261218-1">
-  <link rel="stylesheet" href="css/vertical.css?v=20261218-3">
+  <link rel="stylesheet" href="css/style.css?v=20261223-1">
+  <link rel="stylesheet" href="css/menu.css?v=20261223-4">
+<link rel="stylesheet" href="css/batalla.css?v=20261224-3">
+<link rel="stylesheet" href="css/exploracion.css?v=20261221-6">
+<link rel="stylesheet" href="css/mazmorra.css?v=20261218-1">
+  <link rel="stylesheet" href="css/vertical.css?v=20261223-1">
 </head>
 <body>
   <div class="page-vignette" aria-hidden="true"></div>
@@ -272,12 +272,9 @@
               <b id="map-eter-potions">0</b>
             </div>
             <div class="map-resource is-oro" title="Oro">
-              <svg><use href="#icon-coin"></use></svg>
+              <img class="hud-coin-icon" src="img/botones/moneda_oro.png" alt="">
               <b id="map-gold">0</b>
             </div>
-            <button type="button" class="topbar-button" id="btn-help-map" title="Cómo jugar" aria-label="Cómo jugar">
-              <svg><use href="#icon-question"></use></svg>
-            </button>
             <button type="button" class="topbar-button" id="btn-audio-map" title="Activar o silenciar sonido" aria-label="Activar o silenciar sonido">
               <svg class="js-audio-on"><use href="#icon-sound"></use></svg>
             </button>
@@ -351,8 +348,8 @@
             <div class="map-object-panel is-hidden" id="map-object-panel" role="dialog" aria-modal="true" aria-labelledby="map-object-title">
               <div class="map-object-card">
                 <p class="panel-eyebrow" id="map-object-kicker">RELIQUIA</p>
-                <h3 id="map-object-title">—</h3>
-                <p class="map-object-text" id="map-object-text">—</p>
+                <h3 id="map-object-title">�?"</h3>
+                <p class="map-object-text" id="map-object-text">�?"</p>
                 <div class="map-object-loot" id="map-object-loot"></div>
                 <button type="button" class="rune-button is-gold" id="btn-map-object-close">CONTINUAR</button>
               </div>
@@ -421,14 +418,11 @@
           </div>
 
           <div class="topbar-actions">
-            <button type="button" class="topbar-button" id="btn-help-battle" title="Cómo jugar" aria-label="Cómo jugar">
-              <svg><use href="#icon-question"></use></svg>
-            </button>
             <button type="button" class="topbar-button" id="btn-audio-battle" title="Activar o silenciar sonido" aria-label="Activar o silenciar sonido">
               <svg class="js-audio-on"><use href="#icon-sound"></use></svg>
             </button>
-            <button type="button" class="topbar-button topbar-button-wide" id="btn-menu-battle">
-              <svg><use href="#icon-menu"></use></svg><span>MENÚ</span>
+            <button type="button" class="topbar-button" id="btn-menu-battle" title="Menú" aria-label="Menú">
+              <svg><use href="#icon-menu"></use></svg>
             </button>
           </div>
         </header>
@@ -543,23 +537,20 @@
         <div class="prologue-card">
           <div class="prologue-scroll">
             <div class="prologue-body">
-              <p class="prologue-eyebrow">PRÓLOGO</p>
               <h2 class="prologue-title">LA CAÍDA DEL EQUILIBRIO</h2>
               <div class="prologue-divider" aria-hidden="true"></div>
-              <p>Antes de que existiera el tiempo, antes de que los mundos tuvieran nombre y los planos se separasen, cinco fuerzas primordiales mantenían el equilibrio de toda la existencia.</p>
-              <p>Cinco reliquias de poder inconmensurable: los cinco Moxes.</p>
-              <p>El Mox de Perla, el Mox de Zafiro, el Mox de Rubí, el Mox de Esmeralda y el Mox de Azabache.</p>
-              <p>Cada uno representaba una esencia del maná. Juntos formaban el corazón de la creación. Su energía alimentaba la vida, mantenía la armonía entre los cinco colores y contenía las fuerzas que amenazaban con consumir los planos.</p>
-              <p>Pero el equilibrio se rompió.</p>
-              <p>Una noche, bajo un cielo desgarrado por tormentas de maná, alguien consiguió sustraer los cinco Moxes de su santuario ancestral. Nadie conoce la identidad del ladrón. Nadie sabe qué oscuro propósito persigue.</p>
-              <p>Lo único que se sabe es que, desde aquel instante, el mundo comenzó a cambiar.</p>
-              <p>El blanco, antaño símbolo de justicia, se convirtió en una tiranía implacable.<br>El azul, que representaba el conocimiento, cayó en la obsesión por el control absoluto.<br>El negro, alimentado por la ambición y la muerte, extendió su corrupción sobre los vivos.<br>El rojo, antes pasión y libertad, se transformó en una furia destructora.<br>Y el verde, esencia de la naturaleza y la vida, comenzó a engendrar criaturas salvajes que devoraban todo a su paso.</p>
-              <p>Los cinco colores habían sucumbido a la oscuridad.</p>
-              <p>Los reinos cayeron. Las criaturas se corrompieron. Los antiguos aliados se enfrentaron entre sí. Y los hechizos que una vez protegieron la existencia se convirtieron en instrumentos de destrucción.</p>
-              <p>Sin los Moxes, ya no existía equilibrio. Solo quedaba el caos.</p>
-              <p class="prologue-ending">Y así comenzó una era de oscuridad, en la que solo cuatro almas se atreverían a desafiar el destino y enfrentarse a los cinco colores corrompidos.<br><br>Su misión: recuperar los cinco Moxes, devolverlos a su santuario y restaurar el equilibrio antes de que los planos sean consumidos para siempre.</p>
+              <p>Antes de que existiera el tiempo, cinco reliquias mantenían el equilibrio de toda la existencia: los cinco Moxes.</p>
+              <p>Perla, Zafiro, Rubí, Esmeralda y Azabache. Cinco esencias de maná que protegían los planos de la destrucción.</p>
+              <p>Pero alguien robó los Moxes y el equilibrio se rompió.</p>
+              <p>Los cinco colores cayeron en la corrupción. Los reinos sucumbieron, las criaturas se volvieron salvajes y la oscuridad se extendió por todos los rincones.</p>
+              <p>Ante la amenaza, Icy the Wizard reunió a cuatro héroes y les encomendó una misión: recuperar las cinco reliquias.</p>
+              <p>Con un antiguo hechizo, Icy abrió un portal y desató un gigantesco torbellino mágico que envolvió a los cuatro aventureros.</p>
+              <p>Arrastrados por la fuerza de la magia, desaparecieron de su mundo y fueron enviados a una tierra desconocida, donde la corrupción ya había echado raíces.</p>
+              <p class="prologue-ending">Su destino estaba escrito: encontrar los cinco Moxes, derrotar a los guardianes corrompidos y devolver el equilibrio a los planos.</p>
               <div class="prologue-actions">
-                <button type="button" class="prologue-start" id="btn-prologue-start">COMENZAR</button>
+                <button type="button" class="prologue-start" id="btn-prologue-start" aria-label="Comenzar">
+                  <img class="prologue-start-art" src="img/botones/boton_comenzar.png" alt="" draggable="false">
+                </button>
               </div>
             </div>
           </div>
@@ -587,15 +578,15 @@
 <script src="js/personajes.js?v=20261210-6"></script>
   <script src="js/animaciones.js?v=20261210-4"></script>
 <script src="js/objetos.js?v=20261214-1"></script>
-  <script src="js/enemigos.js?v=20261210-5"></script>
+  <script src="js/enemigos.js?v=20261224-1"></script>
 <script src="js/encuentros.js?v=20261214-1"></script>
 <script src="js/cartas.js"></script>
-<script src="js/combate.js?v=20261214-1"></script>
-<script src="js/exploracion.js?v=20261214-1"></script>
-  <script src="js/mazmorra.js?v=20261214-7"></script>
-  <script src="js/mapa.js?v=20261218-6"></script>
-  <script src="js/interfaz.js?v=20261210-5"></script>
-  <script src="js/main.js?v=20261218-8"></script>
+<script src="js/combate.js?v=20261224-1"></script>
+<script src="js/exploracion.js?v=20261224-2"></script>
+<script src="js/mazmorra.js?v=20261223-1"></script>
+<script src="js/mapa.js?v=20261224-2"></script>
+<script src="js/interfaz.js?v=20261224-2"></script>
+<script src="js/main.js?v=20261218-10"></script>
 </body>
 </html>
 

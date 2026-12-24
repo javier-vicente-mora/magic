@@ -37,8 +37,8 @@
       mox: { id: "mox-emerald", nombre: "Mox Emerald", color: "#39d97e", sprite: "img/moxes/mox_emerald.png" },
       descripcion: "Las raíces han devorado la primera cámara. Un elemental inmenso late en el centro del laberinto.",
       enemigos: [
-        { id: "llanowar-elves", nombre: "Elfos de la raíz", nivel: 5, hpMax: 58, ataque: 11, defensa: 4, posicion: { x: 48, bottom: 46 }, ancho: 84 },
-        { id: "dark-ritual", nombre: "Ritual errante", nivel: 6, hpMax: 54, mpMax: 28, magia: 15, posicion: { x: 90, bottom: 40 }, ancho: 82 },
+        { id: "llanowar-elves", nombre: "Elfos de la raíz", nivel: 5, hpMax: 62, ataque: 12, defensa: 5, posicion: { x: 48, bottom: 46 }, ancho: 84 },
+        { id: "dark-ritual", nombre: "Ritual errante", nivel: 6, hpMax: 58, mpMax: 28, magia: 16, posicion: { x: 90, bottom: 40 }, ancho: 82 },
         { id: "force-of-nature", nombre: "Force of Nature", nivel: 15, hpMax: 330, ataque: 31, defensa: 18, magia: 22, posicion: { x: 72, bottom: 27 }, ancho: 250 },
       ],
       recompensa: { pociones: 0, pocionesMana: 0 },
@@ -56,8 +56,8 @@
       mox: { id: "mox-pearl", nombre: "Mox Pearl", color: "#f4e7c3", sprite: "img/moxes/mox_pearl.png" },
       descripcion: "Un claustro blanco donde cada estatua tiene el mismo rostro. La luz hiere más que la oscuridad.",
       enemigos: [
-        { id: "kird-ape", nombre: "Kird Ape", nivel: 8, hpMax: 74, ataque: 14, defensa: 6, posicion: { x: 47, bottom: 42 }, ancho: 92 },
-        { id: "amnesia", nombre: "Velo blanco", nivel: 8, hpMax: 60, mpMax: 34, magia: 18, posicion: { x: 90, bottom: 48 }, ancho: 80 },
+        { id: "kird-ape", nombre: "Kird Ape", nivel: 8, hpMax: 78, ataque: 15, defensa: 7, posicion: { x: 47, bottom: 42 }, ancho: 92 },
+        { id: "amnesia", nombre: "Velo blanco", nivel: 8, hpMax: 64, mpMax: 34, magia: 19, posicion: { x: 90, bottom: 48 }, ancho: 80 },
         { id: "personal-incarnation", nombre: "Personal Incarnation", nivel: 17, hpMax: 360, ataque: 28, defensa: 20, magia: 26, posicion: { x: 72, bottom: 29 }, ancho: 258 },
       ],
       recompensa: { pociones: 0, pocionesMana: 0 },
@@ -1418,5 +1418,16 @@
   };
 
   cargar();
+  try {
+    if (window.localStorage.getItem("etherfall.prueba-moxes.v1")) {
+      const moxesPrueba = idsMoxValidos();
+      progreso.moxes = progreso.moxes.filter(function (id) {
+        return moxesPrueba.indexOf(id) === -1;
+      });
+      progreso.moxesAltar = [];
+      guardar();
+      window.localStorage.removeItem("etherfall.prueba-moxes.v1");
+    }
+  } catch (error) {}
 })();
 
